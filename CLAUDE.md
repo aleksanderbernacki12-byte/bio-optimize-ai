@@ -42,31 +42,35 @@ RootStack
 ├── Results       (ResultsScreen)        ← OCR-resultat + spara
 ├── Trend         (TrendScreen)          ← biomarkörhistorik
 ├── Activity      (ActivityScreen)       ← hälsodata från enhet
+├── Compare       (CompareScreen)        ← jämför biomarkörer mellan perioder
 ├── Upgrade       (UpgradeScreen)        ← premium-köp (RevenueCat IAP)
-└── BioAge        (BioAgeScreen)         ← biologisk ålder
+├── BioAge        (BioAgeScreen)         ← biologisk ålder
+└── BodyMap       (BodyMapScreen)        ← interaktiv SVG-kroppskarta med organstatus
 ```
+
+**CompareScreen-ingångspunkter:** HomeScreen (knapp bredvid Activity) + DashboardScreen (teal-knapp i header).
+
+**BodyMapScreen-ingångspunkt:** HomeScreen (teal full-width-knapp under Compare/Activity-raden).
 
 **Navigationstyper exporteras från `App.tsx`:** `RootStackParamList`, `TabParamList`, `TabScreenProps<T>`, `ScanSummary`.
 
 **`Results`-param:** `{ scanResult: HealthDocumentScanResult; scannedAt: string }`
 
+**`Dashboard`-param:** `{ initialCategory?: BiomarkerCategory } | undefined` — sätts av BodyMapScreen vid organpress för att förvälja kategorifilter.
+
 ---
 
 ## Databasschema (Supabase)
 
-### Befintliga tabeller (migration 001 + 002) — ÄNDRAS INTE
 | Tabell | Innehåll |
 |---|---|
 | `user_profiles` | Användarinfo: namn, ålder, kön, längd, vikt, `is_premium` |
 | `biomarker_logs` | Blodprovsresultat per biomarkör (legacy, behålls) |
 | `activity_logs` | HRV, vilopuls, sömn, steg, kalorier |
-| `coaching_insights` | AI-genererade coachinginsikter inkl. korrelationer (`category = "correlation"`) |
-
-### Nya tabeller (migration 003)
-| Tabell | Innehåll |
-|---|---|
+| `coaching_insights` | AI-genererade coaching- och korrelationsinsikter (`category` inkl. `"correlation"`) |
 | `health_documents` | Ett dokument per uppladdning (alla typer) |
 | `health_metrics` | Extraherade datapunkter från dokumentet |
+| `bio_age_estimates` | Biologisk ålder per användare (ersätts vid ny beräkning) |
 
 Alla tabeller har RLS aktiverat — `auth.uid() = user_id`.
 
@@ -115,9 +119,35 @@ HealthDocumentScanResult  // { documentType, documentDate, aiSummary,
 | `explain.ts` | `explainAbnormalBiomarkers(biomarkers[])` — returnerar `Record<name, BiomarkerExplanation>` |
 | `explain.ts` | `explainAbnormalMetrics(metrics[])` — adapter till ovan, för `ExtractedMetric[]` |
 | `coaching.ts` | `generateCoachingInsights(input)` + `triggerBackgroundCoaching(userId, biomarkers, profile?)` |
-| `correlations.ts` | `generateCorrelationInsights(input)` + `triggerCorrelationAnalysis(userId, biomarkers, activityLogs, profile?)` |
+| `correlations.ts` | `triggerCorrelationAnalysis()` — **no-op stub**; korrelationer körs av `trigger-background-ai` |
+| `bioAge.ts` | `calculateBiologicalAge(input)` + `getBiomarkerIntervention(input)` + `triggerBioAgeCalculation()` (no-op) |
 
 Alla AI-funktioner följer mönstret: system-prompt (svenska) → JSON-formaterad user-message → `gpt-4o` med `response_format: json_object` → parse → returnera. `trigger*`-funktioner är fire-and-forget wrappers som sparar till Supabase och aldrig kastar fel.
+
+**Språkstöd:** Alla service-filer importerar `i18n` och skickar `language: lang()` till respektive Edge Function. `lang()` returnerar `i18n.language ?? "sv"`.
+
+---
+
+## Edge Functions (`supabase/functions/`)
+
+| Funktion | Beskrivning |
+|---|---|
+| `analyze-document` | GPT-4o Vision OCR — returnerar `HealthDocumentScanResult` |
+| `explain-biomarkers` | Förklarar avvikande biomarkörer |
+| `generate-coaching` | Genererar 3 coaching-insikter |
+| `get-intervention` | Returnerar interventionsplan för en enskild biomarkör |
+| `calculate-bio-age` | Beräknar biologisk ålder, returnerar JSON direkt |
+| `trigger-background-ai` | Fire-and-forget: kör coaching + korrelationer + bio-ålder parallellt, sparar till DB |
+
+Alla funktioner accepterar `language?: string` i request body och appender en engelsk override-instruktion till system-prompten om `language === "en"`.
+
+**Delad kod:** `supabase/functions/_shared/bioAge.ts` exporterar `BIO_AGE_SYSTEM_PROMPT`, `BIO_AGE_RESPONSE_FORMAT` och `buildLangInstruction()` — används av både `calculate-bio-age` och `trigger-background-ai`. Supabase bundlar `_shared/` automatiskt vid deploy.
+
+**Deploy:**
+```bash
+supabase functions deploy <function-name>
+supabase functions deploy calculate-bio-age trigger-background-ai  # flera samtidigt
+```
 
 ---
 
@@ -145,11 +175,24 @@ Wrapper runt `react-native-purchases` (RevenueCat). Kräver native build.
 | `purchasePlan(plan, packages)` | Kör IAP-köpflöde. Returnerar `"success" \| "cancelled" \| "error"`. Synkar `is_premium = true` till Supabase vid success. |
 | `restorePurchases()` | Återställer tidigare köp. Synkar till Supabase om aktiv entitlement hittas. |
 
-**Platshållare att fylla i:** `RC_API_KEY_IOS` och `RC_API_KEY_ANDROID` i `purchases.ts`. Entitlement-ID är `"premium"`.
+**Platshållare att fylla i före distribution:** `RC_API_KEY_IOS` och `RC_API_KEY_ANDROID` i `purchases.ts`. Entitlement-ID är `"premium"`.
 
 **Dev-fallback:** Om API-nycklarna är platshållare (`REPLACE_*`) hoppar `configurePurchases()` över initiering och `UpgradeScreen` faller tillbaka på direkt Supabase-uppdatering — användbart för testning utan App Store.
 
 `usePremium()` i `src/hooks/usePremium.ts` läser `is_premium` från `user_profiles` (query-nyckel `["user_premium"]`). Invalideras efter lyckad purchase eller restore.
+
+---
+
+## Notifikationer (`src/services/notifications.ts`)
+
+| Funktion | Beskrivning |
+|---|---|
+| `requestNotificationPermissions()` | Begär tillstånd, returnerar `PermissionStatus` |
+| `scheduleActivityReminder()` | Schemalägger daglig påminnelse kl. 20:00 (identifier: `"activity-reminder"`) |
+| `cancelActivityReminder()` | Avbokar den schemalagda påminnelsen |
+| `isActivityReminderScheduled()` | Kontrollerar om påminnelsen är aktiv via `getAllScheduledNotificationsAsync()` |
+
+ProfileScreen läser `isActivityReminderScheduled()` vid mount och visar en `Switch`-toggle. Om tillstånd saknas och användaren aktiverar: begär tillstånd → vid nekad öppnas `Linking.openSettings()`.
 
 ---
 
@@ -207,11 +250,56 @@ Alla andra typer            →  health_documents + health_metrics[]
 
 ---
 
+## BodyMap — interaktiv organstatuskarta
+
+### Filer
+- `src/constants/organBiomarkerMap.ts` — exporterar `OrganId`, `OrganStatus`, `ORGAN_BIOMARKER_MAP`, `ORGAN_I18N_KEY`, `ORGAN_CATEGORY`, `ORGAN_STATUS_COLORS`, `ALL_ORGAN_IDS`
+- `src/components/BodyMap.tsx` — SVG-komponent (ViewBox `0 0 170 280`)
+- `src/screens/BodyMapScreen.tsx` — hämtar `biomarker_logs` + `user_profile`, beräknar status, visar karta + chip-rad
+
+### Organ → BiomarkerCategory (för Dashboard-filter)
+| OrganId | Kategori |
+|---|---|
+| `heart` | `cardiovascular` |
+| `liver`, `kidneys`, `brain` | `metabolic` |
+| `thyroid`, `adrenals` | `hormones` |
+| `blood` | `iron` |
+| `immune` | `inflammation` |
+
+### Statuslogik (`computeOrganStatus`)
+1. `"critical"` — ≥1 biomarkör >20% utanför referensintervall (`value < refMin×0.8` eller `> refMax×1.2`)
+2. `"warning"` — ≥1 biomarkör utanför intervall ELLER negativ trend >15%: `(|value-center| - |prev-center|) / range > 0.15`
+3. `"normal"` — alla värden inom intervall, inga negativa trender
+4. `"noData"` — inga logs för organet
+
+### Animering
+`AnimatedG = Animated.createAnimatedComponent(G)` — **inte** Reanimated (v4.3.0 finns i package.json men saknar babel-plugin). Puls-hook `usePulse()` loopar opacity 0.88→0.25→0.88 (700ms) för `"critical"`-organ.
+
+### Kroppssexmodeller
+`MALE_BODY_PATH` och `FEMALE_BODY_PATH` — separata SVG path-strängar. `"other"` → female. Hämtas från `user_profiles.biological_sex` via `["user_profile"]`-query.
+
+### i18n-nycklar
+Nyckelgrupp `"organs"` i `en.json` och `sv.json`: `heart`, `liver`, `kidneys`, `thyroid`, `adrenals`, `blood`, `immune`, `brain`, `bodyMap`, `statusNormal`, `statusWarning`, `statusCritical`, `statusNoData`, `tapToExplore`.
+
+---
+
 ## TrendScreen — wearable overlay & korrelation
 
 `TrendScreen` visar biomarkörhistorik med ett valbart aktivitetsoverlay (HRV, vilopuls, sömn, steg) plottat som en streckad amber-linje i samma SVG-graf. X-axeln är datumbaserad (inte index-baserad) så att glesa biomarkörpunkter och täta aktivitetsloggar kan samplottas korrekt.
 
 Pearson-korrelation beräknas mellan biomarkörpunkter och närmaste aktivitetslogg inom ±7 dagar. Visas som ett kort med r-värde och textuell beskrivning (`"Stark positiv korrelation"` etc.) om n ≥ 3 matchade par.
+
+---
+
+## Vad som återstår före distribution
+- Fyll i `RC_API_KEY_IOS` och `RC_API_KEY_ANDROID` i `purchases.ts`
+- Native build via `eas build` (HealthKit, Health Connect och RevenueCat kräver native)
+- App Store Connect / Google Play-konton + app-registrering
+- Privacy policy (GDPR-kompatibel, publikt hostad URL) — krävs av stores och för HealthKit-tillstånd
+- Komplett kontoborttagning: `bio_age_estimates` saknas i ProfileScreen-deletion + Edge Function för `supabase.auth.admin.deleteUser()` behöver skapas
+- Fixa `formatDate` i BioAgeScreen (hårdkodad `"sv-SE"` locale — bör använda `i18n.language`)
+- Lägg till `bundleIdentifier` (iOS) och `package` (Android) i `app.json` + skapa `eas.json`
+- Verifiera att `OPENAI_API_KEY` är satt i Supabase Edge Function secrets
 
 ---
 
