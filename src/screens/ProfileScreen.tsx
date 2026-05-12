@@ -10,6 +10,7 @@ import {
   Platform,
   Alert,
   Linking,
+  Switch,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
@@ -18,6 +19,13 @@ import { supabase } from "../services/supabase/client";
 import { usePremium } from "../hooks/usePremium";
 import { useTranslation } from "react-i18next";
 import { changeLanguage, LANGUAGES, type Language } from "../i18n";
+import {
+  requestNotificationPermissions,
+  scheduleActivityReminder,
+  cancelActivityReminder,
+  isActivityReminderScheduled,
+} from "../services/notifications";
+import * as Notifications from "expo-notifications";
 
 type Props = TabScreenProps<"Profile">;
 
@@ -49,6 +57,32 @@ export default function ProfileScreen({ navigation }: Props) {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [notificationPermission, setNotificationPermission] = useState<string>("undetermined");
+
+  useEffect(() => {
+    Notifications.getPermissionsAsync().then(({ status }) => setNotificationPermission(status));
+    isActivityReminderScheduled().then(setNotificationsEnabled);
+  }, []);
+
+  async function handleNotificationToggle(value: boolean) {
+    const { status } = await Notifications.getPermissionsAsync();
+    if (status !== "granted") {
+      await requestNotificationPermissions();
+      const { status: newStatus } = await Notifications.getPermissionsAsync();
+      setNotificationPermission(newStatus);
+      if (newStatus !== "granted") {
+        Linking.openSettings();
+        return;
+      }
+    }
+    if (value) {
+      await scheduleActivityReminder();
+    } else {
+      await cancelActivityReminder();
+    }
+    setNotificationsEnabled(value);
+  }
 
   useEffect(() => {
     async function loadProfile() {
@@ -449,20 +483,30 @@ export default function ProfileScreen({ navigation }: Props) {
               </TouchableOpacity>
 
               {/* Notifikationer */}
-              <TouchableOpacity
-                onPress={() => Linking.openSettings()}
+              <View
                 style={{
                   flexDirection: "row", alignItems: "center", justifyContent: "space-between",
                   padding: 16,
                 }}
               >
-                <Text style={{ color: "#f4f5f8", fontSize: 15, fontWeight: "500" }}>
-                  {t("profile.notifications")}
-                </Text>
-                <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
-                  <Path d="M9 5l7 7-7 7" stroke="#8a8b91" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </Svg>
-              </TouchableOpacity>
+                <View style={{ flex: 1, marginRight: 12 }}>
+                  <Text style={{ color: "#f4f5f8", fontSize: 15, fontWeight: "500" }}>
+                    {t("profile.notifications")}
+                  </Text>
+                  <Text style={{ color: "#8a8b91", fontSize: 12, marginTop: 2 }}>
+                    {notificationPermission === "denied"
+                      ? t("profile.notificationsPermissionDenied")
+                      : t("profile.notificationsSubtitle")}
+                  </Text>
+                </View>
+                <Switch
+                  value={notificationsEnabled}
+                  onValueChange={handleNotificationToggle}
+                  trackColor={{ false: "#252630", true: "#00E5C7" }}
+                  thumbColor="#fff"
+                  ios_backgroundColor="#252630"
+                />
+              </View>
             </View>
           </View>
 

@@ -88,6 +88,8 @@
     "premium": "Premium",
     "free": "Gratis",
     "notifications": "Notifikationer",
+    "notificationsSubtitle": "Daglig aktivitetspåminnelse kl. 20:00",
+    "notificationsPermissionDenied": "Aktivera notifikationer i enhetsinställningar",
     "signOut": "Logga ut",
     "deleteAccount": "Radera konto",
     "deleteAccountTitle": "Radera konto",

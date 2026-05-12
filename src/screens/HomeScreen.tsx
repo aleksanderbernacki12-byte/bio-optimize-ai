@@ -851,15 +851,26 @@ export default function HomeScreen({ navigation }: Props) {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity
-          className="rounded-[18px] py-3.5 items-center mb-6"
-          style={{ backgroundColor: "#16171f", borderWidth: 0.5, borderColor: "#1e2028" }}
-          onPress={() => navigation.navigate("Activity")}
-        >
-          <Text className="text-bio-muted font-semibold" style={{ fontSize: 13 }}>
-            + Logga aktivitet
-          </Text>
-        </TouchableOpacity>
+        <View className="flex-row gap-2 mb-6">
+          <TouchableOpacity
+            className="flex-1 rounded-[18px] py-3.5 items-center"
+            style={{ backgroundColor: "#16171f", borderWidth: 0.5, borderColor: "#1e2028" }}
+            onPress={() => navigation.navigate("Compare")}
+          >
+            <Text className="text-bio-muted font-semibold" style={{ fontSize: 13 }}>
+              {t("dashboard.compare")}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            className="flex-1 rounded-[18px] py-3.5 items-center"
+            style={{ backgroundColor: "#16171f", borderWidth: 0.5, borderColor: "#1e2028" }}
+            onPress={() => navigation.navigate("Activity")}
+          >
+            <Text className="text-bio-muted font-semibold" style={{ fontSize: 13 }}>
+              {t("dashboard.logActivity")}
+            </Text>
+          </TouchableOpacity>
+        </View>
 
         {/* Logout */}
         <TouchableOpacity className="items-center" onPress={handleLogout}>

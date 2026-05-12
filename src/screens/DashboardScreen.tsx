@@ -291,12 +291,12 @@ export default function DashboardScreen({ navigation }: Props) {
                 paddingHorizontal: 12,
                 paddingVertical: 6,
                 borderRadius: 999,
-                backgroundColor: "#16171f",
+                backgroundColor: "rgba(0,229,199,0.10)",
                 borderWidth: 0.5,
-                borderColor: "#1e2028",
+                borderColor: "#00E5C7",
               }}
             >
-              <Text style={{ color: "#8a8b91", fontSize: 12, fontWeight: "600" }}>{t("dashboard.compare")}</Text>
+              <Text style={{ color: "#00E5C7", fontSize: 12, fontWeight: "600" }}>{t("dashboard.compare")}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => navigation.navigate("Profile")}>
               <Text className="text-bio-accent font-semibold" style={{ fontSize: 13 }}>{t("profile.title")}</Text>

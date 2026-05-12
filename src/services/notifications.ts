@@ -85,3 +85,8 @@ export async function scheduleActivityReminder(): Promise<void> {
 export async function cancelActivityReminder(): Promise<void> {
   await Notifications.cancelScheduledNotificationAsync(ACTIVITY_REMINDER_ID).catch(() => {});
 }
+
+export async function isActivityReminderScheduled(): Promise<boolean> {
+  const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+  return scheduled.some((n) => n.identifier === ACTIVITY_REMINDER_ID);
+}

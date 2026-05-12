@@ -53,13 +53,18 @@ serve(async (req) => {
       referenceMin: number;
       referenceMax: number;
       direction: "too_high" | "too_low";
+      language?: string;
     };
+
+    const langInstruction = input.language === "en"
+      ? "\n\nIMPORTANT: Respond entirely in English. All text fields (mechanism, interventions) must be in English."
+      : "";
 
     const openai = new OpenAI({ apiKey: Deno.env.get("OPENAI_API_KEY") });
     const response = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [
-        { role: "system", content: INTERVENTION_SYSTEM_PROMPT },
+        { role: "system", content: INTERVENTION_SYSTEM_PROMPT + langInstruction },
         {
           role: "user",
           content: JSON.stringify({

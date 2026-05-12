@@ -71,13 +71,15 @@ RootStack
 Alla tabeller har RLS aktiverat — `auth.uid() = user_id`.
 
 ### Migrations-status
+Alla migrationer är körda manuellt via Supabase SQL Editor och verifierade mot live-databasen (2026-05-12). Supabase CLI:s migrationsspårning (`supabase_migrations.schema_migrations`) används inte — kör **inte** `supabase db push` utan att verifiera mot live-databasen först.
+
 | Migration | Innehåll | Status |
 |---|---|---|
-| `001_initial_schema.sql` | Basschema | Körd |
-| `002_add_premium.sql` | `is_premium`-kolumn på `user_profiles` | Körd |
-| `003_health_documents.sql` | `health_documents` + `health_metrics` | Körd |
-| `004_bio_age.sql` | Biologisk ålder | Körd |
-| `005_fix_correlation_category.sql` | Lägger till `'correlation'` i `coaching_insights` CHECK-constraint | Körd |
+| `001_initial_schema.sql` | Basschema | ✅ Verifierad |
+| `002_add_premium.sql` | `is_premium`-kolumn på `user_profiles` | ✅ Verifierad |
+| `003_health_documents.sql` | `health_documents` + `health_metrics` | ✅ Verifierad |
+| `004_bio_age.sql` | `bio_age_estimates`-tabell | ✅ Verifierad |
+| `005_fix_correlation_category.sql` | `'correlation'` tillagd i `coaching_insights_category_check` — verifierad via `information_schema.check_constraints` | ✅ Verifierad |
 
 ---
 

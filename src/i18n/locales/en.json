@@ -88,6 +88,8 @@
     "premium": "Premium",
     "free": "Free",
     "notifications": "Notifications",
+    "notificationsSubtitle": "Daily activity reminder at 20:00",
+    "notificationsPermissionDenied": "Enable notifications in device settings",
     "signOut": "Sign out",
     "deleteAccount": "Delete account",
     "deleteAccountTitle": "Delete account",

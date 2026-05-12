@@ -1,5 +1,8 @@
 import { supabase } from "../supabase/client";
 import type { BioAgeResult } from "../../types";
+import i18n from "../../i18n";
+
+function lang() { return i18n.language ?? "sv"; }
 
 export type BiomarkerInterventionResult = {
   mechanism: string;
@@ -34,7 +37,7 @@ export async function calculateBiologicalAge(
   input: BioAgeCalculationInput
 ): Promise<BioAgeResult> {
   const { data, error } = await supabase.functions.invoke("calculate-bio-age", {
-    body: input,
+    body: { ...input, language: lang() },
   });
 
   if (error) throw new Error(error.message ?? "Inget svar från biologisk-ålder-tjänsten.");
@@ -63,6 +66,7 @@ export async function getBiomarkerIntervention(input: {
       referenceMin: input.referenceMin,
       referenceMax: input.referenceMax,
       direction: input.direction,
+      language: lang(),
     },
   });
 
