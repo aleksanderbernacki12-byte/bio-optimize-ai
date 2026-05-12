@@ -27,6 +27,7 @@ import ActivityScreen from "./src/screens/ActivityScreen";
 import UpgradeScreen from "./src/screens/UpgradeScreen";
 import CompareScreen from "./src/screens/CompareScreen";
 import BioAgeScreen from "./src/screens/BioAgeScreen";
+import BodyMapScreen from "./src/screens/BodyMapScreen";
 import type { HealthDocumentScanResult, HealthDocumentType } from "./src/types";
 
 export type ScanSummary = {
@@ -39,7 +40,7 @@ export type ScanSummary = {
 
 export type TabParamList = {
   Home: undefined;
-  Dashboard: undefined;
+  Dashboard: { initialCategory?: import("./src/types").BiomarkerCategory } | undefined;
   Coaching: undefined;
   Profile: undefined;
 };
@@ -60,6 +61,7 @@ export type RootStackParamList = {
   Upgrade: { scanSummary?: ScanSummary };
   Compare: undefined;
   BioAge: undefined;
+  BodyMap: undefined;
 };
 
 export type TabScreenProps<T extends keyof TabParamList> = CompositeScreenProps<
@@ -130,6 +132,7 @@ export default function App() {
               <Stack.Screen name="Upgrade" component={UpgradeScreen} />
               <Stack.Screen name="Compare" component={CompareScreen} />
               <Stack.Screen name="BioAge" component={BioAgeScreen} />
+              <Stack.Screen name="BodyMap" component={BodyMapScreen} />
             </Stack.Navigator>
           </NavigationContainer>
         ) : (

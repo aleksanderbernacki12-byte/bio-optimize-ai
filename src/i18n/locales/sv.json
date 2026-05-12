@@ -355,6 +355,22 @@
     "journal": "Journalutdrag",
     "other": "Annat"
   },
+  "organs": {
+    "heart": "Hjärta",
+    "liver": "Lever",
+    "kidneys": "Njurar",
+    "thyroid": "Sköldkörtel",
+    "adrenals": "Binjurar",
+    "blood": "Blod",
+    "immune": "Immunförsvar",
+    "brain": "Hjärna",
+    "bodyMap": "Kroppskarta",
+    "statusNormal": "Normal",
+    "statusWarning": "Avvikelse",
+    "statusCritical": "Kritisk",
+    "statusNoData": "Saknar data",
+    "tapToExplore": "Tryck på ett organ för att utforska relaterade värden"
+  },
   "categories": {
     "cardiovascular": "Kardiovaskulärt",
     "metabolic": "Metabol",

@@ -355,6 +355,22 @@
     "journal": "Medical journal",
     "other": "Other"
   },
+  "organs": {
+    "heart": "Heart",
+    "liver": "Liver",
+    "kidneys": "Kidneys",
+    "thyroid": "Thyroid",
+    "adrenals": "Adrenals",
+    "blood": "Blood",
+    "immune": "Immune",
+    "brain": "Brain",
+    "bodyMap": "Body Map",
+    "statusNormal": "Normal",
+    "statusWarning": "Deviation",
+    "statusCritical": "Critical",
+    "statusNoData": "No data",
+    "tapToExplore": "Tap an organ to explore related values"
+  },
   "categories": {
     "cardiovascular": "Cardiovascular",
     "metabolic": "Metabolic",

@@ -96,11 +96,13 @@ function isInRange(value: number, min: number, max: number): boolean {
   return value >= min && value <= max;
 }
 
-export default function DashboardScreen({ navigation }: Props) {
+export default function DashboardScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [activeView, setActiveView] = useState<DashView>("biomarkers");
-  const [activeCategory, setActiveCategory] = useState<BiomarkerCategory | null>(null);
+  const [activeCategory, setActiveCategory] = useState<BiomarkerCategory | null>(
+    (route.params as { initialCategory?: BiomarkerCategory } | undefined)?.initialCategory ?? null
+  );
   const [activePeriod, setActivePeriod] = useState<Period>("all");
   const { isPremium } = usePremium();
 

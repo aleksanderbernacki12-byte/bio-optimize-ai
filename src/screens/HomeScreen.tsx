@@ -851,7 +851,7 @@ export default function HomeScreen({ navigation }: Props) {
           </TouchableOpacity>
         </View>
 
-        <View className="flex-row gap-2 mb-6">
+        <View className="flex-row gap-2 mb-3">
           <TouchableOpacity
             className="flex-1 rounded-[18px] py-3.5 items-center"
             style={{ backgroundColor: "#16171f", borderWidth: 0.5, borderColor: "#1e2028" }}
@@ -871,6 +871,20 @@ export default function HomeScreen({ navigation }: Props) {
             </Text>
           </TouchableOpacity>
         </View>
+
+        <TouchableOpacity
+          className="rounded-[18px] py-3.5 items-center mb-6"
+          style={{
+            backgroundColor: "rgba(0,229,199,0.07)",
+            borderWidth: 0.5,
+            borderColor: "rgba(0,229,199,0.3)",
+          }}
+          onPress={() => navigation.navigate("BodyMap")}
+        >
+          <Text style={{ color: "#00E5C7", fontSize: 13, fontWeight: "600" }}>
+            {t("organs.bodyMap")}
+          </Text>
+        </TouchableOpacity>
 
         {/* Logout */}
         <TouchableOpacity className="items-center" onPress={handleLogout}>
