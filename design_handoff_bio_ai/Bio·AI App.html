@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Bio·AI — App Design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #efeee9;
+    font-family: -apple-system, "SF Pro", "Inter", system-ui, sans-serif;
+    color: #0e0f15; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 99px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="bio-components.jsx"></script>
+<script type="text/babel" src="bio-screens-1.jsx"></script>
+<script type="text/babel" src="bio-screens-2.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "dark": true,
+  "accent": "classic",
+  "frames": true
+}/*EDITMODE-END*/;
+
+function PhoneFrame({ theme, children, dark, frames }) {
+  if (!frames) {
+    return (
+      <div style={{
+        width: 390, height: 844, borderRadius: 44, overflow: 'hidden',
+        background: theme.bg, position: 'relative',
+        boxShadow: '0 30px 60px rgba(0,0,0,0.16), 0 0 0 0.5px rgba(0,0,0,0.08)',
+      }}>{children}</div>
+    );
+  }
+  return (
+    <IOSDevice dark={dark}>
+      <div style={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }}>
+        {children}
+      </div>
+    </IOSDevice>
+  );
+}
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAKS);
+  const theme = useTheme(t.dark, t.accent);
+
+  // Build artboards
+  const screens = [
+    { id: 'home',     label: '01 · Hem',          comp: <HomeScreen theme={theme} /> },
+    { id: 'auth',     label: '02 · Logga in',     comp: <AuthScreen theme={theme} /> },
+    { id: 'onboard',  label: '03 · Onboarding',   comp: <OnboardingScreen theme={theme} /> },
+    { id: 'scan',     label: '04 · Skanna prov',  comp: <ScannerScreen theme={theme} /> },
+    { id: 'analyze',  label: '05 · Analyserar',   comp: <AnalyzingScreen theme={theme} onDone={() => {}}/> },
+    { id: 'results',  label: '06 · Resultat',     comp: <ResultsScreen theme={theme} /> },
+    { id: 'dash',     label: '07 · Dashboard',    comp: <DashboardScreen theme={theme} /> },
+    { id: 'trend',    label: '08 · Trend',        comp: <TrendScreen theme={theme} /> },
+    { id: 'coach',    label: '09 · AI Coach',     comp: <CoachingScreen theme={theme} /> },
+    { id: 'activity', label: '10 · Aktivitet',    comp: <ActivityScreen theme={theme} /> },
+    { id: 'profile',  label: '11 · Profil',       comp: <ProfileScreen theme={theme} /> },
+  ];
+
+  // Tabs only on the "main" screens (home/dash/coach/profile)
+  const withTabs = new Set(['home','dash','coach','profile']);
+
+  return (
+    <>
+      <DesignCanvas title="Bio·AI — App design" subtitle={t.dark ? 'Dark — biohacker' : 'Light — clinical'}>
+        <DCSection id="core" title="Kärnflöde" subtitle="Skanna → analysera → resultat → dashboard → trend">
+          {screens.filter(s => ['home','scan','analyze','results','dash','trend'].includes(s.id)).map(s => (
+            <DCArtboard key={s.id} id={s.id} label={s.label} width={402} height={874}>
+              <PhoneFrame theme={theme} dark={t.dark} frames={t.frames}>
+                {s.comp}
+                {withTabs.has(s.id) && <TabBar theme={theme} active={s.id === 'dash' ? 'dash' : s.id === 'home' ? 'home' : null}/>}
+              </PhoneFrame>
+            </DCArtboard>
+          ))}
+        </DCSection>
+
+        <DCSection id="coach" title="Coaching & loggning" subtitle="AI-insikter och dagliga aktivitetsdata">
+          {screens.filter(s => ['coach','activity'].includes(s.id)).map(s => (
+            <DCArtboard key={s.id} id={s.id} label={s.label} width={402} height={874}>
+              <PhoneFrame theme={theme} dark={t.dark} frames={t.frames}>
+                {s.comp}
+                {withTabs.has(s.id) && <TabBar theme={theme} active={s.id}/>}
+              </PhoneFrame>
+            </DCArtboard>
+          ))}
+        </DCSection>
+
+        <DCSection id="account" title="Profil & inloggning" subtitle="Onboarding, auth och profilinställningar">
+          {screens.filter(s => ['auth','onboard','profile'].includes(s.id)).map(s => (
+            <DCArtboard key={s.id} id={s.id} label={s.label} width={402} height={874}>
+              <PhoneFrame theme={theme} dark={t.dark} frames={t.frames}>
+                {s.comp}
+                {withTabs.has(s.id) && <TabBar theme={theme} active="profile"/>}
+              </PhoneFrame>
+            </DCArtboard>
+          ))}
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel>
+        <TweakSection label="Tema">
+          <TweakToggle label="Mörkt läge" value={t.dark} onChange={(v) => setTweak('dark', v)} />
+          <TweakToggle label="iPhone-ramar" value={t.frames} onChange={(v) => setTweak('frames', v)} />
+        </TweakSection>
+        <TweakSection label="Accentfärg">
+          <TweakRadio label="Palett" value={t.accent}
+            options={[
+              { value: 'teal',    label: 'Teal' },
+              { value: 'classic', label: 'Lime' },
+              { value: 'violet',  label: 'Violet' },
+            ]}
+            onChange={(v) => setTweak('accent', v)} />
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
