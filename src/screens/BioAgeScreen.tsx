@@ -43,16 +43,16 @@ const CONFIDENCE_COLORS: Record<SavedBioAge["confidence"], string> = {
   low: "#ff5d6c",
 };
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("sv-SE", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
 export default function BioAgeScreen({ navigation }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  function formatDate(iso: string): string {
+    return new Date(iso).toLocaleDateString(i18n.language, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  }
   const queryClient = useQueryClient();
   const { isPremium } = usePremium();
   const [isCalculating, setIsCalculating] = useState(false);
