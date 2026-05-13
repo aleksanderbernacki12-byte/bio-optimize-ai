@@ -29,7 +29,7 @@ export default function LegalScreen({ navigation, route }: Props) {
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={{
-            width: 36, height: 36, borderRadius: 18,
+            width: 44, height: 44, borderRadius: 22,
             backgroundColor: "#16171f", alignItems: "center", justifyContent: "center",
             marginRight: 12,
           }}

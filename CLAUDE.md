@@ -24,6 +24,7 @@ Det finns inga testfiler. Typkontroll med `tsc --noEmit` är den primära verifi
 - **@tanstack/react-query** — datahämtning och cacheinvalidering (staleTime 5 min, retry 2)
 - **@react-navigation** — NativeStackNavigator (root) + BottomTabNavigator (tabs)
 - **react-native-purchases** — RevenueCat IAP (App Store + Google Play)
+- **expo-image-manipulator** — bildkomprimering före OCR-uppladdning
 
 ---
 
@@ -87,6 +88,8 @@ Alla migrationer är körda manuellt via Supabase SQL Editor och verifierade mot
 | `003_health_documents.sql` | `health_documents` + `health_metrics` | ✅ Verifierad |
 | `004_bio_age.sql` | `bio_age_estimates`-tabell | ✅ Verifierad |
 | `005_fix_correlation_category.sql` | `'correlation'` tillagd i `coaching_insights_category_check` — verifierad via `information_schema.check_constraints` | ✅ Verifierad |
+| `006_protect_is_premium.sql` | RLS-policy som hindrar användare från att självskriva `is_premium` | ✅ Verifierad |
+| `007_global_config.sql` | `global_config`-tabell för server-side feature flags (maintenance mode) — idempotent | ✅ Verifierad |
 
 ---
 
@@ -197,6 +200,15 @@ Wrapper runt `react-native-purchases` (RevenueCat). Kräver native build.
 | `isActivityReminderScheduled()` | Kontrollerar om påminnelsen är aktiv via `getAllScheduledNotificationsAsync()` |
 
 ProfileScreen läser `isActivityReminderScheduled()` vid mount och visar en `Switch`-toggle. Om tillstånd saknas och användaren aktiverar: begär tillstånd → vid nekad öppnas `Linking.openSettings()`.
+
+### Deep linking från notiser
+Alla notiser bär `data: { screen: string }`. `App.tsx` lyssnar via `addNotificationResponseReceivedListener` och navigerar via `navigationRef` (skapad med `createNavigationContainerRef`, kopplad till `NavigationContainer`).
+
+| Notis | `data.screen` | Destination |
+|---|---|---|
+| Avvikande värden (`notifyAbnormalValues`) | `"Coaching"` | Coaching-tabben |
+| Blodprovspåminnelse (`scheduleBloodTestReminder`) | `"Dashboard"` | Dashboard-tabben |
+| Aktivitetspåminnelse (`scheduleActivityReminder`) | `"Activity"` | ActivityScreen |
 
 ---
 
@@ -325,6 +337,8 @@ Pearson-korrelation beräknas mellan biomarkörpunkter och närmaste aktivitetsl
 - Deploya `delete-user` Edge Function: `supabase functions deploy delete-user`
 - Registrera app i App Store Connect + Google Play Console
 - Native build via `eas build` (HealthKit, Health Connect och RevenueCat kräver native)
+- Konfigurera 3-dagars gratis provperiod i App Store Connect (koden stödjer det redan via `getTrialDays()` i UpgradeScreen)
+- Lägg till Sentry (`@sentry/react-native`) för kraschrapportering — kräver konto + DSN-nyckel + tillägg i Privacy Policy
 
 ---
 

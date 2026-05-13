@@ -1,11 +1,12 @@
 import "./src/global.css";
 import "./src/i18n";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { StatusBar } from "expo-status-bar";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, createNavigationContainerRef } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import * as Notifications from "expo-notifications";
 import type { NavigatorScreenParams } from "@react-navigation/native";
 import type { CompositeScreenProps } from "@react-navigation/native";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
@@ -78,6 +79,7 @@ configurePurchases();
 initI18n();
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+const navigationRef = createNavigationContainerRef<RootStackParamList>();
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -114,6 +116,21 @@ function AppInner() {
     });
   }, [session]);
 
+  useEffect(() => {
+    const sub = Notifications.addNotificationResponseReceivedListener((response) => {
+      const screen = response.notification.request.content.data?.screen as string | undefined;
+      if (!screen || !navigationRef.isReady()) return;
+      if (screen === "Coaching") {
+        navigationRef.navigate("Tabs", { screen: "Coaching" });
+      } else if (screen === "Activity") {
+        navigationRef.navigate("Activity");
+      } else if (screen === "Dashboard") {
+        navigationRef.navigate("Tabs", { screen: "Dashboard" });
+      }
+    });
+    return () => sub.remove();
+  }, []);
+
   if (maintenance.enabled) {
     return <MaintenanceScreen message={maintenance.message} />;
   }
@@ -124,7 +141,7 @@ function AppInner() {
   return (
     <>
       {session ? (
-        <NavigationContainer>
+        <NavigationContainer ref={navigationRef}>
           <Stack.Navigator
             initialRouteName={onboardingDone ? "Tabs" : "Onboarding"}
             screenOptions={{

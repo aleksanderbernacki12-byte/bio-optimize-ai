@@ -242,8 +242,8 @@ export default function BioAgeScreen({ navigation }: Props) {
           <TouchableOpacity
             onPress={() => navigation.goBack()}
             style={{
-              width: 40,
-              height: 40,
+              width: 44,
+              height: 44,
               borderRadius: 999,
               backgroundColor: "#16171f",
               borderWidth: 0.5,

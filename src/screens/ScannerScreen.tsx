@@ -12,6 +12,7 @@ import Svg, { Path, Circle } from "react-native-svg";
 import * as ImagePicker from "expo-image-picker";
 import * as DocumentPicker from "expo-document-picker";
 import * as FileSystem from "expo-file-system";
+import * as ImageManipulator from "expo-image-manipulator";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../../App";
 import { extractHealthDocument } from "../services/openai/ocr";
@@ -59,6 +60,15 @@ export default function ScannerScreen({ navigation }: Props) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  async function compressImage(uri: string): Promise<string> {
+    const result = await ImageManipulator.manipulateAsync(
+      uri,
+      [{ resize: { width: 1920 } }],
+      { compress: 0.75, format: ImageManipulator.SaveFormat.JPEG, base64: true }
+    );
+    return result.base64 ?? "";
+  }
+
   function clearSelection() {
     setImageUri(null);
     setPdfName(null);
@@ -75,16 +85,17 @@ export default function ScannerScreen({ navigation }: Props) {
 
     const picked = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
-      base64: true,
-      quality: 0.9,
+      base64: false,
+      quality: 1,
     });
 
     if (!picked.canceled && picked.assets[0]) {
       const asset = picked.assets[0];
       clearSelection();
       setImageUri(asset.uri);
-      setBase64(asset.base64 ?? null);
-      setMimeType(asset.mimeType === "image/png" ? "image/png" : "image/jpeg");
+      const compressed = await compressImage(asset.uri);
+      setBase64(compressed);
+      setMimeType("image/jpeg");
     }
   }
 

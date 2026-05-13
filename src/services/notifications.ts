@@ -37,6 +37,7 @@ export async function notifyAbnormalValues(
     content: {
       title: `${count} avvikande ${count === 1 ? "värde" : "värden"} hittade`,
       body: `${preview}${suffix} ligger utanför referensintervallet.`,
+      data: { screen: "Coaching" },
     },
     trigger: null,
   });
@@ -55,6 +56,7 @@ export async function scheduleBloodTestReminder(): Promise<void> {
     content: {
       title: "Dags för ett nytt blodprov!",
       body: "Det är 3 månader sedan din senaste mätning. Boka en tid för uppföljning.",
+      data: { screen: "Dashboard" },
     },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
@@ -73,6 +75,7 @@ export async function scheduleActivityReminder(): Promise<void> {
     content: {
       title: "Glöm inte logga aktiviteten idag!",
       body: "HRV, sömn och steg hjälper AI Coaching ge dig bättre råd.",
+      data: { screen: "Activity" },
     },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,

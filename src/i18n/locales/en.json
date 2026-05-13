@@ -96,9 +96,9 @@
     "signOut": "Sign out",
     "deleteAccount": "Delete account",
     "deleteAccountTitle": "Delete account",
-    "deleteAccountMessage": "Are you sure? All your data will be permanently deleted and cannot be recovered.",
+    "deleteAccountMessage": "Are you sure? Your profile, all health data, scanned documents, biomarker logs, and AI insights will be permanently deleted and cannot be recovered.",
     "deleteAccountConfirmTitle": "Confirm deletion",
-    "deleteAccountConfirmMessage": "Press Confirm to permanently delete your account.",
+    "deleteAccountConfirmMessage": "Press Confirm to permanently delete your account and all associated health data.",
     "language": "Language",
     "sectionLanguage": "Language"
   },

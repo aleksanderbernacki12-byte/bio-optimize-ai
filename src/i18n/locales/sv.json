@@ -96,9 +96,9 @@
     "signOut": "Logga ut",
     "deleteAccount": "Radera konto",
     "deleteAccountTitle": "Radera konto",
-    "deleteAccountMessage": "Är du säker? All din data raderas permanent och kan inte återställas.",
+    "deleteAccountMessage": "Är du säker? Din profil, all hälsodata, inskannade dokument, biomarkörloggar och AI-insikter raderas permanent och kan inte återställas.",
     "deleteAccountConfirmTitle": "Bekräfta radering",
-    "deleteAccountConfirmMessage": "Tryck Bekräfta för att permanent radera ditt konto.",
+    "deleteAccountConfirmMessage": "Tryck Bekräfta för att permanent radera ditt konto och all tillhörande hälsodata.",
     "language": "Språk",
     "sectionLanguage": "Språk"
   },
