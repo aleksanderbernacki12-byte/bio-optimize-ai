@@ -156,8 +156,11 @@ export default function ProfileScreen({ navigation }: Props) {
                         supabase.from("activity_logs").delete().eq("user_id", user.id),
                         supabase.from("health_documents").delete().eq("user_id", user.id),
                         supabase.from("biomarker_logs").delete().eq("user_id", user.id),
+                        supabase.from("bio_age_estimates").delete().eq("user_id", user.id),
                         supabase.from("user_profiles").delete().eq("id", user.id),
                       ]);
+                      // Delete the auth user so no trace remains (GDPR)
+                      await supabase.functions.invoke("delete-user");
                     }
                     await supabase.auth.signOut();
                   },
