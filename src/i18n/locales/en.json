@@ -64,7 +64,9 @@
       "cta": "Create your profile",
       "skip": "Skip"
     },
-    "next": "Next"
+    "next": "Next",
+    "consentText": "I consent to Bio-Optimize AI processing my health data (blood tests, activity, biological sex, age) to provide personalized health insights. Required for GDPR compliance.",
+    "consentRequired": "You must accept the terms to continue."
   },
   "profile": {
     "title": "My profile",
@@ -262,7 +264,8 @@
       "colValue": "Value",
       "colReference": "Reference interval",
       "colStatus": "Status"
-    }
+    },
+    "medicalDisclaimer": "This app is not a medical device. Always seek a doctor's advice before making any medical decisions."
   },
   "bioage": {
     "title": "Biological age",

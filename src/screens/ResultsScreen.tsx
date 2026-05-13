@@ -819,6 +819,21 @@ export default function ResultsScreen({ route, navigation }: Props) {
           </View>
         ))}
 
+        {/* Medical disclaimer */}
+        <View style={{
+          marginHorizontal: 16,
+          marginBottom: 12,
+          backgroundColor: "rgba(245,158,11,0.08)",
+          borderWidth: 0.5,
+          borderColor: "rgba(245,158,11,0.3)",
+          borderRadius: 10,
+          padding: 10,
+        }}>
+          <Text style={{ color: "#F59E0B", fontSize: 11, lineHeight: 16 }}>
+            {t("results.medicalDisclaimer")}
+          </Text>
+        </View>
+
         {/* Buttons */}
         <View className="px-4 gap-3 pt-2">
           <TouchableOpacity

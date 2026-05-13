@@ -28,6 +28,7 @@ import UpgradeScreen from "./src/screens/UpgradeScreen";
 import CompareScreen from "./src/screens/CompareScreen";
 import BioAgeScreen from "./src/screens/BioAgeScreen";
 import BodyMapScreen from "./src/screens/BodyMapScreen";
+import ErrorBoundary from "./src/components/ErrorBoundary";
 import LegalScreen from "./src/screens/LegalScreen";
 import type { HealthDocumentScanResult, HealthDocumentType } from "./src/types";
 
@@ -114,6 +115,7 @@ export default function App() {
   if (session && onboardingDone === undefined) return null;
 
   return (
+    <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
         {session ? (
@@ -144,5 +146,6 @@ export default function App() {
         <StatusBar style="light" />
       </SafeAreaProvider>
     </QueryClientProvider>
+    </ErrorBoundary>
   );
 }

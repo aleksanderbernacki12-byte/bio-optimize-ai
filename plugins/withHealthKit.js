@@ -9,9 +9,9 @@ function withHealthKit(config) {
 
   config = withInfoPlist(config, (c) => {
     c.modResults["NSHealthShareUsageDescription"] =
-      "Bio-Optimize AI läser din aktivitetsdata (HRV, vilopuls, steg, sömn) för att auto-fylla din dagliga logg.";
+      "Bio-Optimize AI reads your activity data (HRV, resting heart rate, steps, sleep) to automatically fill your daily health log.";
     c.modResults["NSHealthUpdateUsageDescription"] =
-      "Bio-Optimize AI skriver inte till Apple Health.";
+      "Bio-Optimize AI does not write data to Apple Health.";
     return c;
   });
 

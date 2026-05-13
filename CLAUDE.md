@@ -277,7 +277,7 @@ Alla andra typer            →  health_documents + health_metrics[]
 4. `"noData"` — inga logs för organet
 
 ### Animering
-`AnimatedG = Animated.createAnimatedComponent(G)` — **inte** Reanimated (v4.3.0 finns i package.json men saknar babel-plugin). Puls-hook `usePulse()` loopar opacity 0.88→0.25→0.88 (700ms) för `"critical"`-organ.
+`AnimatedG = Animated.createAnimatedComponent(G)` — använder React Natives inbyggda `Animated` (Reanimated är borttaget). Puls-hook `usePulse()` loopar opacity 0.88→0.25→0.88 (700ms) för `"critical"`-organ.
 
 ### Kroppssexmodeller
 `MALE_BODY_PATH` och `FEMALE_BODY_PATH` — separata SVG path-strängar. `"other"` → female. Hämtas från `user_profiles.biological_sex` via `["user_profile"]`-query.

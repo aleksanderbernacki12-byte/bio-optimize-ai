@@ -82,6 +82,8 @@ export default function OnboardingScreen({ navigation }: Props) {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [consentError, setConsentError] = useState(false);
   const listRef = useRef<FlatList>(null);
 
   const SLIDES = [
@@ -120,8 +122,15 @@ export default function OnboardingScreen({ navigation }: Props) {
   }
 
   async function finish(goToProfile: boolean) {
+    if (!consentGiven) {
+      setConsentError(true);
+      return;
+    }
     const { data: { user } } = await supabase.auth.getUser();
-    if (user) await markOnboardingDone(user.id);
+    if (user) {
+      await markOnboardingDone(user.id);
+      await SecureStore.setItemAsync(`gdpr_consent_${user.id}`, new Date().toISOString());
+    }
     navigation.replace("Tabs", { screen: goToProfile ? "Profile" : "Home" });
   }
 
@@ -334,23 +343,52 @@ export default function OnboardingScreen({ navigation }: Props) {
 
         {isLast ? (
           <>
+            {/* GDPR consent checkbox */}
+            <TouchableOpacity
+              onPress={() => { setConsentGiven(!consentGiven); setConsentError(false); }}
+              style={{ flexDirection: "row", alignItems: "flex-start", marginBottom: 16, gap: 12 }}
+              activeOpacity={0.7}
+            >
+              <View style={{
+                width: 22, height: 22, borderRadius: 6, marginTop: 1,
+                borderWidth: 1.5,
+                borderColor: consentGiven ? "#00E5C7" : (consentError ? "#ff5d6c" : "#3a3b45"),
+                backgroundColor: consentGiven ? "rgba(0,229,199,0.15)" : "transparent",
+                alignItems: "center", justifyContent: "center",
+              }}>
+                {consentGiven && (
+                  <Svg width={13} height={13} viewBox="0 0 12 12">
+                    <Path d="M2 6l3 3 5-5" stroke="#00E5C7" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                  </Svg>
+                )}
+              </View>
+              <Text style={{ flex: 1, color: "#8a8b91", fontSize: 12, lineHeight: 18 }}>
+                {t("onboarding.consentText")}
+              </Text>
+            </TouchableOpacity>
+            {consentError && (
+              <Text style={{ color: "#ff5d6c", fontSize: 12, marginBottom: 10, marginTop: -8 }}>
+                {t("onboarding.consentRequired")}
+              </Text>
+            )}
+
             <TouchableOpacity
               onPress={() => finish(true)}
               style={{
                 height: 56,
                 borderRadius: 999,
-                backgroundColor: "#00E5C7",
+                backgroundColor: consentGiven ? "#00E5C7" : "#1e2028",
                 alignItems: "center",
                 justifyContent: "center",
                 marginBottom: 12,
                 shadowColor: "#00E5C7",
                 shadowOffset: { width: 0, height: 6 },
-                shadowOpacity: 0.3,
+                shadowOpacity: consentGiven ? 0.3 : 0,
                 shadowRadius: 18,
-                elevation: 6,
+                elevation: consentGiven ? 6 : 0,
               }}
             >
-              <Text style={{ color: "#00211d", fontSize: 16, fontWeight: "700" }}>
+              <Text style={{ color: consentGiven ? "#00211d" : "#4a4b55", fontSize: 16, fontWeight: "700" }}>
                 {SLIDES[SLIDES.length - 1].cta}
               </Text>
             </TouchableOpacity>

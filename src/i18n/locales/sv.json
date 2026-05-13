@@ -64,7 +64,9 @@
       "cta": "Skapa din profil",
       "skip": "Hoppa över"
     },
-    "next": "Nästa"
+    "next": "Nästa",
+    "consentText": "Jag samtycker till att Bio-Optimize AI behandlar mina hälsouppgifter (blodprov, aktivitet, biologiskt kön, ålder) i syfte att ge personliga hälsoinsikter. Krävs enligt GDPR.",
+    "consentRequired": "Du måste godkänna villkoren för att fortsätta."
   },
   "profile": {
     "title": "Min profil",
@@ -262,7 +264,8 @@
       "colValue": "Värde",
       "colReference": "Referensintervall",
       "colStatus": "Status"
-    }
+    },
+    "medicalDisclaimer": "Den här appen är inte en medicinsk enhet. Rådfråga alltid en läkare innan du fattar medicinska beslut."
   },
   "bioage": {
     "title": "Biologisk ålder",

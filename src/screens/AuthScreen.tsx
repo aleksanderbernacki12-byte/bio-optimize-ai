@@ -121,61 +121,60 @@ export default function AuthScreen() {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <ScrollView
-          contentContainerClassName="flex-1 px-6 pt-16 pb-10"
+          contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 64, paddingBottom: 40 }}
           keyboardShouldPersistTaps="handled"
         >
           {/* Logo */}
-          <View className="mb-12">
+          <View style={{ marginBottom: 40 }}>
             <Logomark />
           </View>
 
           {/* Headline */}
-          <View className="flex-1 justify-center">
-            <Text
-              className="text-bio-text font-bold leading-tight mb-4"
-              style={{ fontSize: 36, letterSpacing: -1 }}
-            >
-              {t("auth.headline")}{"\n"}
-              <Text className="text-bio-accent">{t("auth.headlineAccent")}</Text>.
-            </Text>
-            <Text
-              className="text-bio-muted leading-relaxed mb-8"
-              style={{ fontSize: 15, maxWidth: 280 }}
-            >
-              {t("auth.subheadline")}
-            </Text>
+          <Text
+            className="text-bio-text font-bold leading-tight"
+            style={{ fontSize: 36, letterSpacing: -1, marginBottom: 12 }}
+          >
+            {t("auth.headline")}{"\n"}
+            <Text className="text-bio-accent">{t("auth.headlineAccent")}</Text>.
+          </Text>
+          <Text
+            className="text-bio-muted leading-relaxed"
+            style={{ fontSize: 15, maxWidth: 280, marginBottom: 32 }}
+          >
+            {t("auth.subheadline")}
+          </Text>
 
-            {/* Inputs */}
-            <TextInput
-              className="bg-bio-card text-bio-text px-4 mb-3 text-base border border-bio-border"
-              style={{ height: 52, borderRadius: 14 }}
-              placeholder={t("auth.emailPlaceholder")}
-              placeholderTextColor="#4a4b55"
-              value={email}
-              onChangeText={setEmail}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              autoComplete="email"
-            />
-            <TextInput
-              className="bg-bio-card text-bio-text px-4 text-base border border-bio-border"
-              style={{ height: 52, borderRadius: 14 }}
-              placeholder={t("auth.passwordPlaceholder")}
-              placeholderTextColor="#4a4b55"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              autoComplete={mode === "signup" ? "new-password" : "current-password"}
-            />
+          {/* Inputs */}
+          <TextInput
+            className="bg-bio-card text-bio-text px-4 text-base border border-bio-border"
+            style={{ height: 52, borderRadius: 14, marginBottom: 12 }}
+            placeholder={t("auth.emailPlaceholder")}
+            placeholderTextColor="#4a4b55"
+            value={email}
+            onChangeText={setEmail}
+            autoCapitalize="none"
+            keyboardType="email-address"
+            autoComplete="email"
+          />
+          <TextInput
+            className="bg-bio-card text-bio-text px-4 text-base border border-bio-border"
+            style={{ height: 52, borderRadius: 14 }}
+            placeholder={t("auth.passwordPlaceholder")}
+            placeholderTextColor="#4a4b55"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            autoComplete={mode === "signup" ? "new-password" : "current-password"}
+          />
 
-            {error && (
-              <Text className="text-bio-danger text-sm mt-3">{error}</Text>
-            )}
-          </View>
+          {error && (
+            <Text className="text-bio-danger text-sm" style={{ marginTop: 10 }}>{error}</Text>
+          )}
 
           {/* Medical Disclaimer — shown only during signup */}
           {mode === "signup" && (
             <View style={{
+              marginTop: 20,
               backgroundColor: "rgba(245,158,11,0.08)",
               borderWidth: 0.5,
               borderColor: "rgba(245,158,11,0.3)",
@@ -189,7 +188,7 @@ export default function AuthScreen() {
           )}
 
           {/* Buttons */}
-          <View className="gap-3">
+          <View style={{ marginTop: 28, gap: 12 }}>
             <TouchableOpacity
               className="items-center"
               style={{
@@ -247,6 +246,7 @@ export default function AuthScreen() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
     </SafeAreaView>
   );
 }
