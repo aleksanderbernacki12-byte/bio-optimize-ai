@@ -15,8 +15,8 @@ import Svg, { Path, Circle } from "react-native-svg";
 import { supabase } from "../services/supabase/client";
 import { useTranslation } from "react-i18next";
 
-// TODO: replace with hosted privacy policy URL before App Store submission
-const PRIVACY_POLICY_URL = "https://REPLACE_WITH_PRIVACY_POLICY_URL";
+const PRIVACY_POLICY_URL = "https://bio-optimize.ai/privacy";
+const TERMS_URL = "https://bio-optimize.ai/terms";
 
 function Logomark() {
   return (
@@ -173,6 +173,21 @@ export default function AuthScreen() {
             )}
           </View>
 
+          {/* Medical Disclaimer — shown only during signup */}
+          {mode === "signup" && (
+            <View style={{
+              backgroundColor: "rgba(245,158,11,0.08)",
+              borderWidth: 0.5,
+              borderColor: "rgba(245,158,11,0.3)",
+              borderRadius: 12,
+              padding: 12,
+            }}>
+              <Text style={{ color: "#F59E0B", fontSize: 11, lineHeight: 17 }}>
+                {t("legal.disclaimerShort")}
+              </Text>
+            </View>
+          )}
+
           {/* Buttons */}
           <View className="gap-3">
             <TouchableOpacity
@@ -220,6 +235,13 @@ export default function AuthScreen() {
                 onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
               >
                 {t("auth.termsLink")}
+              </Text>
+              {" & "}
+              <Text
+                style={{ color: "#00E5C7", textDecorationLine: "underline" }}
+                onPress={() => Linking.openURL(TERMS_URL)}
+              >
+                {t("legal.termsShortLink")}
               </Text>
             </Text>
           </View>

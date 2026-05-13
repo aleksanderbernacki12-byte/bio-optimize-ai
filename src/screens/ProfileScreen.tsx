@@ -553,6 +553,47 @@ export default function ProfileScreen({ navigation }: Props) {
             </View>
           </View>
 
+          {/* Juridik */}
+          <View className="px-4 mb-5">
+            <Text
+              className="text-bio-muted font-semibold uppercase mb-2 px-1"
+              style={{ fontSize: 11, letterSpacing: 0.4 }}
+            >
+              {t("legal.sectionTitle")}
+            </Text>
+            <View
+              className="rounded-[18px] overflow-hidden"
+              style={{ backgroundColor: "#16171f", borderWidth: 0.5, borderColor: "#1e2028" }}
+            >
+              {(["disclaimer", "privacy", "terms"] as const).map((type, index, arr) => {
+                const labelKey = type === "disclaimer"
+                  ? "legal.disclaimerTitle"
+                  : type === "privacy"
+                  ? "legal.privacyTitle"
+                  : "legal.termsTitle";
+                return (
+                  <TouchableOpacity
+                    key={type}
+                    onPress={() => navigation.navigate("Legal", { type })}
+                    style={{
+                      flexDirection: "row", alignItems: "center", justifyContent: "space-between",
+                      padding: 16,
+                      borderBottomWidth: index < arr.length - 1 ? 0.5 : 0,
+                      borderBottomColor: "#1e2028",
+                    }}
+                  >
+                    <Text style={{ color: "#f4f5f8", fontSize: 15, fontWeight: "500" }}>
+                      {t(labelKey)}
+                    </Text>
+                    <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
+                      <Path d="M9 18l6-6-6-6" stroke="#4a4b55" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+                    </Svg>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+
           {/* Logga ut */}
           <View className="px-4 mb-4">
             <TouchableOpacity

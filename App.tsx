@@ -28,6 +28,7 @@ import UpgradeScreen from "./src/screens/UpgradeScreen";
 import CompareScreen from "./src/screens/CompareScreen";
 import BioAgeScreen from "./src/screens/BioAgeScreen";
 import BodyMapScreen from "./src/screens/BodyMapScreen";
+import LegalScreen from "./src/screens/LegalScreen";
 import type { HealthDocumentScanResult, HealthDocumentType } from "./src/types";
 
 export type ScanSummary = {
@@ -62,6 +63,7 @@ export type RootStackParamList = {
   Compare: undefined;
   BioAge: undefined;
   BodyMap: undefined;
+  Legal: { type: "privacy" | "terms" | "disclaimer" };
 };
 
 export type TabScreenProps<T extends keyof TabParamList> = CompositeScreenProps<
@@ -133,6 +135,7 @@ export default function App() {
               <Stack.Screen name="Compare" component={CompareScreen} />
               <Stack.Screen name="BioAge" component={BioAgeScreen} />
               <Stack.Screen name="BodyMap" component={BodyMapScreen} />
+              <Stack.Screen name="Legal" component={LegalScreen} />
             </Stack.Navigator>
           </NavigationContainer>
         ) : (
