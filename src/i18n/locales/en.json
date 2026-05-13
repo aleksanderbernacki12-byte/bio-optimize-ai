@@ -38,7 +38,8 @@
     "accountCreated": "Account created!",
     "checkEmail": "Check your email and confirm the account, then log in.",
     "goToLogin": "Go to login →",
-    "termsNotice": "By continuing you agree to our terms"
+    "termsNotice": "By continuing you agree to our ",
+    "termsLink": "privacy policy"
   },
   "onboarding": {
     "welcome": {

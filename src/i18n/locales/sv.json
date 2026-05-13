@@ -38,7 +38,8 @@
     "accountCreated": "Konto skapat!",
     "checkEmail": "Kontrollera din e-post och bekräfta kontot, logga sedan in.",
     "goToLogin": "Gå till inloggning →",
-    "termsNotice": "Genom att fortsätta godkänner du våra villkor"
+    "termsNotice": "Genom att fortsätta godkänner du vår ",
+    "termsLink": "integritetspolicy"
   },
   "onboarding": {
     "welcome": {

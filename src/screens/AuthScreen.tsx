@@ -8,11 +8,15 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path, Circle } from "react-native-svg";
 import { supabase } from "../services/supabase/client";
 import { useTranslation } from "react-i18next";
+
+// TODO: replace with hosted privacy policy URL before App Store submission
+const PRIVACY_POLICY_URL = "https://REPLACE_WITH_PRIVACY_POLICY_URL";
 
 function Logomark() {
   return (
@@ -211,6 +215,12 @@ export default function AuthScreen() {
 
             <Text className="text-bio-faint text-xs text-center mt-1">
               {t("auth.termsNotice")}
+              <Text
+                style={{ color: "#00E5C7", textDecorationLine: "underline" }}
+                onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
+              >
+                {t("auth.termsLink")}
+              </Text>
             </Text>
           </View>
         </ScrollView>
