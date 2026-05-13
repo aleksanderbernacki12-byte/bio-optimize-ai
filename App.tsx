@@ -30,6 +30,8 @@ import BioAgeScreen from "./src/screens/BioAgeScreen";
 import BodyMapScreen from "./src/screens/BodyMapScreen";
 import ErrorBoundary from "./src/components/ErrorBoundary";
 import LegalScreen from "./src/screens/LegalScreen";
+import MaintenanceScreen from "./src/screens/MaintenanceScreen";
+import { useMaintenanceMode } from "./src/hooks/useMaintenanceMode";
 import type { HealthDocumentScanResult, HealthDocumentType } from "./src/types";
 
 export type ScanSummary = {
@@ -86,9 +88,10 @@ const queryClient = new QueryClient({
   },
 });
 
-export default function App() {
+function AppInner() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [onboardingDone, setOnboardingDone] = useState<boolean | undefined>(undefined);
+  const maintenance = useMaintenanceMode();
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -111,41 +114,53 @@ export default function App() {
     });
   }, [session]);
 
+  if (maintenance.enabled) {
+    return <MaintenanceScreen message={maintenance.message} />;
+  }
+
   if (session === undefined) return null;
   if (session && onboardingDone === undefined) return null;
 
   return (
+    <>
+      {session ? (
+        <NavigationContainer>
+          <Stack.Navigator
+            initialRouteName={onboardingDone ? "Tabs" : "Onboarding"}
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: "#0a0a0f" },
+            }}
+          >
+            <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+            <Stack.Screen name="Tabs" component={TabNavigator} />
+            <Stack.Screen name="Scanner" component={ScannerScreen} />
+            <Stack.Screen name="Results" component={ResultsScreen} />
+            <Stack.Screen name="Trend" component={TrendScreen} />
+            <Stack.Screen name="Activity" component={ActivityScreen} />
+            <Stack.Screen name="Upgrade" component={UpgradeScreen} />
+            <Stack.Screen name="Compare" component={CompareScreen} />
+            <Stack.Screen name="BioAge" component={BioAgeScreen} />
+            <Stack.Screen name="BodyMap" component={BodyMapScreen} />
+            <Stack.Screen name="Legal" component={LegalScreen} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      ) : (
+        <AuthScreen />
+      )}
+      <StatusBar style="light" />
+    </>
+  );
+}
+
+export default function App() {
+  return (
     <ErrorBoundary>
-    <QueryClientProvider client={queryClient}>
-      <SafeAreaProvider>
-        {session ? (
-          <NavigationContainer>
-            <Stack.Navigator
-              initialRouteName={onboardingDone ? "Tabs" : "Onboarding"}
-              screenOptions={{
-                headerShown: false,
-                contentStyle: { backgroundColor: "#0a0a0f" },
-              }}
-            >
-              <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-              <Stack.Screen name="Tabs" component={TabNavigator} />
-              <Stack.Screen name="Scanner" component={ScannerScreen} />
-              <Stack.Screen name="Results" component={ResultsScreen} />
-              <Stack.Screen name="Trend" component={TrendScreen} />
-              <Stack.Screen name="Activity" component={ActivityScreen} />
-              <Stack.Screen name="Upgrade" component={UpgradeScreen} />
-              <Stack.Screen name="Compare" component={CompareScreen} />
-              <Stack.Screen name="BioAge" component={BioAgeScreen} />
-              <Stack.Screen name="BodyMap" component={BodyMapScreen} />
-              <Stack.Screen name="Legal" component={LegalScreen} />
-            </Stack.Navigator>
-          </NavigationContainer>
-        ) : (
-          <AuthScreen />
-        )}
-        <StatusBar style="light" />
-      </SafeAreaProvider>
-    </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <SafeAreaProvider>
+          <AppInner />
+        </SafeAreaProvider>
+      </QueryClientProvider>
     </ErrorBoundary>
   );
 }

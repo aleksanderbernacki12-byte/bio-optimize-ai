@@ -16,6 +16,7 @@ import { BIOMARKER_LABELS } from "../constants";
 import { getPersonalizedRange } from "../services/referenceRanges";
 import type { BiomarkerCategory } from "../types";
 import { useTranslation } from "react-i18next";
+import OfflineBanner from "../components/OfflineBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Compare">;
 
@@ -262,6 +263,8 @@ export default function CompareScreen({ navigation }: Props) {
         <Text className="text-bio-text font-semibold" style={{ fontSize: 15 }}>{t("compare.beforeAfter")}</Text>
         <View style={{ width: 40 }} />
       </View>
+
+      <OfflineBanner />
 
       {loadingDates ? (
         <View className="flex-1 items-center justify-center">

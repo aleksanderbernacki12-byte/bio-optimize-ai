@@ -29,6 +29,7 @@ import BioBadge from "../components/BioBadge";
 import HealthScoreRing from "../components/HealthScoreRing";
 import type { BiomarkerCategory, OcrBiomarker, HealthDocumentType, ExtractedMetric } from "../types";
 import type { ScanSummary } from "../../App";
+import OfflineBanner from "../components/OfflineBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Results">;
 
@@ -492,6 +493,7 @@ export default function ResultsScreen({ route, navigation }: Props) {
 
   return (
     <SafeAreaView className="flex-1 bg-bio-dark">
+      <OfflineBanner />
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
 
         {/* Top bar */}

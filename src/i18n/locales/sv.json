@@ -217,6 +217,11 @@
     "ocrFailed": "OCR misslyckades.",
     "autoLabel": "Auto",
     "uploadTitle": "Ladda upp hälsodokument",
+    "documentType": "DOKUMENTTYP",
+    "analyze": "Analysera med AI",
+    "analyzeType": "GPT-4o Vision analyserar {{type}}",
+    "changeFile": "Byt fil",
+    "offlineHint": "Kräver internetanslutning",
     "hints": {
       "auto": "AI identifierar typen automatiskt",
       "blood_test": "Hb, ferritin, TSH, kolesterol m.fl.",
@@ -388,6 +393,9 @@
     "unlockWithPremium": "Lås upp med Premium",
     "choosePlan": "Välj plan",
     "unlockPremium": "Lås upp Premium",
+    "startTrial": "Prova {{days}} dagar gratis",
+    "daysFree": "{{days}} dagar gratis",
+    "trialThenPrice": "Sedan {{price}} · Avsluta när som helst",
     "maybeLater": "Kanske senare",
     "cancelAnytime": "Avsluta prenumerationen när som helst.\nBetalning sker via App Store / Google Play."
   },
@@ -417,6 +425,12 @@
     "radiology": "Röntgen / Radiologi",
     "journal": "Journalutdrag",
     "other": "Annat"
+  },
+  "maintenance": {
+    "eyebrow": "Planerat underhåll",
+    "title": "Vi är strax tillbaka",
+    "body": "Vi uppdaterar systemet för att förbättra din upplevelse. Det brukar bara ta några minuter.",
+    "checkAgain": "Försök igen"
   },
   "organs": {
     "heart": "Hjärta",

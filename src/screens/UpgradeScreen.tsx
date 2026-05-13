@@ -23,6 +23,7 @@ import {
 import { supabase } from "../services/supabase/client";
 import { useTranslation } from "react-i18next";
 import HealthScoreRing from "../components/HealthScoreRing";
+import OfflineBanner from "../components/OfflineBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Upgrade">;
 
@@ -432,6 +433,15 @@ function LockedCoachingCard({ topName }: { topName: string | null }) {
   );
 }
 
+function getTrialDays(pkg: unknown): number | null {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const intro = (pkg as any)?.product?.introductoryPrice;
+  if (!intro || intro.price !== 0) return null;
+  if (intro.periodUnit === "DAY") return intro.periodNumberOfUnits as number;
+  if (intro.periodUnit === "WEEK") return (intro.periodNumberOfUnits as number) * 7;
+  return null;
+}
+
 export default function UpgradeScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
   const BENEFITS = getBenefits(t);
@@ -453,6 +463,10 @@ export default function UpgradeScreen({ navigation, route }: Props) {
 
   const monthlyPrice = packages.monthly?.product?.priceString ?? "79 kr";
   const annualPrice = packages.annual?.product?.priceString ?? "599 kr";
+  const monthlyTrialDays = getTrialDays(packages.monthly);
+  const annualTrialDays = getTrialDays(packages.annual);
+  const selectedTrialDays = selectedPlan === "annual" ? annualTrialDays : monthlyTrialDays;
+  const selectedPrice = selectedPlan === "annual" ? annualPrice : monthlyPrice;
 
   async function grantPremiumAndNavigate() {
     await queryClient.invalidateQueries({ queryKey: ["user_premium"] });
@@ -538,6 +552,8 @@ export default function UpgradeScreen({ navigation, route }: Props) {
           <Path d="M18 6L6 18M6 6l12 12" stroke="#8a8b91" strokeWidth="2" strokeLinecap="round" />
         </Svg>
       </TouchableOpacity>
+
+      <OfflineBanner />
 
       <ScrollView
         contentContainerStyle={{ paddingBottom: 48 }}
@@ -637,7 +653,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
               plan="monthly"
               label={t("upgrade.monthly")}
               price={monthlyPrice}
-              sub={t("upgrade.billedMonthly")}
+              sub={monthlyTrialDays ? t("upgrade.daysFree", { days: monthlyTrialDays }) : t("upgrade.billedMonthly")}
               selected={selectedPlan === "monthly"}
               loading={isLoadingPackages}
               disabled={isBusy}
@@ -647,7 +663,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
               plan="annual"
               label={t("upgrade.annual")}
               price={annualPrice}
-              sub={t("upgrade.billedAnnually")}
+              sub={annualTrialDays ? t("upgrade.daysFree", { days: annualTrialDays }) : t("upgrade.billedAnnually")}
               badge={t("upgrade.bestValue")}
               selected={selectedPlan === "annual"}
               loading={isLoadingPackages}
@@ -682,7 +698,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
               <ActivityIndicator color="#00211d" />
             ) : (
               <Text style={{ color: "#00211d", fontSize: 17, fontWeight: "800", letterSpacing: -0.3 }}>
-                {t("upgrade.unlockPremium")}
+                {selectedTrialDays ? t("upgrade.startTrial", { days: selectedTrialDays }) : t("upgrade.unlockPremium")}
               </Text>
             )}
           </TouchableOpacity>
@@ -721,17 +737,23 @@ export default function UpgradeScreen({ navigation, route }: Props) {
             </TouchableOpacity>
           </View>
 
-          <Text
-            style={{
-              color: "#2e2f38",
-              fontSize: 11,
-              textAlign: "center",
-              marginTop: 20,
-              lineHeight: 17,
-            }}
-          >
-            {t("upgrade.cancelAnytime")}
-          </Text>
+          {selectedTrialDays ? (
+            <Text style={{ color: "#5a5b62", fontSize: 12, textAlign: "center", marginTop: 16, lineHeight: 18 }}>
+              {t("upgrade.trialThenPrice", { price: selectedPrice })}
+            </Text>
+          ) : (
+            <Text
+              style={{
+                color: "#2e2f38",
+                fontSize: 11,
+                textAlign: "center",
+                marginTop: 20,
+                lineHeight: 17,
+              }}
+            >
+              {t("upgrade.cancelAnytime")}
+            </Text>
+          )}
 
           <Text style={{ color: "#2e2f38", fontSize: 11, textAlign: "center", marginTop: 10, lineHeight: 18 }}>
             <Text

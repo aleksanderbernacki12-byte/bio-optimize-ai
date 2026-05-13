@@ -17,6 +17,7 @@ import { usePremium } from "../hooks/usePremium";
 import { useTranslation } from "react-i18next";
 import { computeBiomarkerImpacts, deviationColor, type BiomarkerImpact } from "../services/bioAgeImpact";
 import { BIOMARKER_LABELS } from "../constants";
+import OfflineBanner from "../components/OfflineBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "BioAge">;
 
@@ -230,6 +231,7 @@ export default function BioAgeScreen({ navigation }: Props) {
 
   return (
     <SafeAreaView className="flex-1 bg-bio-dark">
+      <OfflineBanner />
       <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
 
         {/* Top bar */}

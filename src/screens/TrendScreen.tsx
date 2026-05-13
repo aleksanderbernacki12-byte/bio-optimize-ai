@@ -10,6 +10,7 @@ import TrendChart from "../components/TrendChart";
 import BioBadge from "../components/BioBadge";
 import { computeForecast } from "../services/trendForecast";
 import { useTranslation } from "react-i18next";
+import OfflineBanner from "../components/OfflineBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Trend">;
 
@@ -170,6 +171,7 @@ export default function TrendScreen({ route, navigation }: Props) {
 
   return (
     <SafeAreaView className="flex-1 bg-bio-dark">
+      <OfflineBanner />
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
 
         {/* Top bar */}

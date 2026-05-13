@@ -8,6 +8,7 @@ import { supabase } from "../services/supabase/client";
 import type { BiomarkerLog } from "../types";
 import { useTranslation } from "react-i18next";
 import BodyMap from "../components/BodyMap";
+import OfflineBanner from "../components/OfflineBanner";
 import {
   type OrganId,
   type OrganStatus,
@@ -166,6 +167,8 @@ export default function BodyMapScreen({ navigation }: Props) {
           {t("organs.bodyMap")}
         </Text>
       </View>
+
+      <OfflineBanner />
 
       {/* Body map */}
       <View style={{ height: mapHeight, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 }}>

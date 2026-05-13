@@ -217,6 +217,11 @@
     "ocrFailed": "OCR failed.",
     "autoLabel": "Auto",
     "uploadTitle": "Upload health document",
+    "documentType": "DOCUMENT TYPE",
+    "analyze": "Analyze with AI",
+    "analyzeType": "GPT-4o Vision analyzes {{type}}",
+    "changeFile": "Change file",
+    "offlineHint": "Requires internet connection",
     "hints": {
       "auto": "AI identifies the type automatically",
       "blood_test": "Hb, ferritin, TSH, cholesterol etc.",
@@ -388,6 +393,9 @@
     "unlockWithPremium": "Unlock with Premium",
     "choosePlan": "Choose plan",
     "unlockPremium": "Unlock Premium",
+    "startTrial": "Start {{days}}-day free trial",
+    "daysFree": "{{days}} days free",
+    "trialThenPrice": "Then {{price}} · Cancel anytime",
     "maybeLater": "Maybe later",
     "cancelAnytime": "Cancel anytime.\nPayment via App Store / Google Play."
   },
@@ -417,6 +425,12 @@
     "radiology": "X-ray / Radiology",
     "journal": "Medical journal",
     "other": "Other"
+  },
+  "maintenance": {
+    "eyebrow": "Scheduled maintenance",
+    "title": "We'll be right back",
+    "body": "We're updating the system to improve your experience. This usually takes just a few minutes.",
+    "checkAgain": "Check again"
   },
   "organs": {
     "heart": "Heart",

@@ -155,7 +155,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         </Text>
         {!isLast && (
           <TouchableOpacity
-            onPress={() => finish(false)}
+            onPress={() => listRef.current?.scrollToIndex({ index: SLIDES.length - 1, animated: true })}
             style={{
               paddingHorizontal: 14,
               paddingVertical: 6,

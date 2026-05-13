@@ -16,6 +16,7 @@ import type { RootStackParamList } from "../../App";
 import { supabase } from "../services/supabase/client";
 import { fetchTodayHealth, healthAvailable } from "../services/health";
 import { useTranslation } from "react-i18next";
+import OfflineBanner from "../components/OfflineBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Activity">;
 
@@ -191,6 +192,7 @@ export default function ActivityScreen({ navigation }: Props) {
 
   return (
     <SafeAreaView className="flex-1 bg-bio-dark">
+      <OfflineBanner />
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : "height"}

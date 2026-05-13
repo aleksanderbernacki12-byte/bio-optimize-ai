@@ -26,6 +26,7 @@ import {
   isActivityReminderScheduled,
 } from "../services/notifications";
 import * as Notifications from "expo-notifications";
+import OfflineBanner from "../components/OfflineBanner";
 
 type Props = TabScreenProps<"Profile">;
 
@@ -217,6 +218,7 @@ export default function ProfileScreen({ navigation }: Props) {
 
   return (
     <SafeAreaView className="flex-1 bg-bio-dark">
+      <OfflineBanner />
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : "height"}

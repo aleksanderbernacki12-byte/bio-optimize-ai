@@ -17,6 +17,8 @@ import type { RootStackParamList } from "../../App";
 import { extractHealthDocument } from "../services/openai/ocr";
 import type { HealthDocumentType } from "../types";
 import { useTranslation } from "react-i18next";
+import { useNetworkStatus } from "../hooks/useNetworkStatus";
+import OfflineBanner from "../components/OfflineBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Scanner">;
 type MimeType = "image/jpeg" | "image/png" | "application/pdf";
@@ -46,6 +48,7 @@ function getDocTypeOptions(t: (k: string) => string): DocTypeOption[] {
 
 export default function ScannerScreen({ navigation }: Props) {
   const { t } = useTranslation();
+  const isOnline = useNetworkStatus();
   const DOC_TYPE_OPTIONS = getDocTypeOptions(t);
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [pdfName, setPdfName] = useState<string | null>(null);
@@ -166,11 +169,13 @@ export default function ScannerScreen({ navigation }: Props) {
         <View style={{ width: 40 }} />
       </View>
 
+      <OfflineBanner />
+
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
         {/* Document type selector */}
         <View style={{ marginBottom: 20 }}>
           <Text style={{ color: "#8a8b91", fontSize: 12, fontWeight: "600", letterSpacing: 0.5, marginBottom: 10, paddingHorizontal: 20 }}>
-            DOKUMENTTYP
+            {t("scanner.documentType")}
           </Text>
           <ScrollView
             horizontal
@@ -406,44 +411,55 @@ export default function ScannerScreen({ navigation }: Props) {
               <View style={{ width: 6, height: 6, borderRadius: 99, backgroundColor: selectedOption.color }} />
               <Text style={{ color: selectedOption.color, fontSize: 12, fontWeight: "600" }}>
                 {selectedDocType === "auto"
-                  ? "GPT-4o Vision identifierar och analyserar dokumentet"
-                  : `GPT-4o Vision analyserar ${selectedOption.label.toLowerCase()}`}
+                  ? t("scanner.gptvision")
+                  : t("scanner.analyzeType", { type: selectedOption.label.toLowerCase() })}
               </Text>
             </View>
           )}
 
           {/* Analyze button */}
           {hasFile && !isLoading && (
-            <TouchableOpacity
-              onPress={analyzeDocument}
-              style={{
-                height: 56,
-                borderRadius: 999,
-                backgroundColor: selectedOption.color,
-                alignItems: "center",
-                justifyContent: "center",
-                marginBottom: 12,
-                shadowColor: selectedOption.color,
-                shadowOffset: { width: 0, height: 6 },
-                shadowOpacity: 0.3,
-                shadowRadius: 18,
-                elevation: 6,
-              }}
-            >
-              <Text style={{ color: "#00211d", fontSize: 16, fontWeight: "700" }}>Analysera med AI</Text>
-            </TouchableOpacity>
+            <>
+              <TouchableOpacity
+                onPress={analyzeDocument}
+                disabled={!isOnline}
+                activeOpacity={isOnline ? 0.8 : 1}
+                style={{
+                  height: 56,
+                  borderRadius: 999,
+                  backgroundColor: isOnline ? selectedOption.color : "#1e2028",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginBottom: 8,
+                  shadowColor: selectedOption.color,
+                  shadowOffset: { width: 0, height: 6 },
+                  shadowOpacity: isOnline ? 0.3 : 0,
+                  shadowRadius: 18,
+                  elevation: isOnline ? 6 : 0,
+                }}
+              >
+                <Text style={{ color: isOnline ? "#00211d" : "#4a4b55", fontSize: 16, fontWeight: "700" }}>
+                  {t("scanner.analyze")}
+                </Text>
+              </TouchableOpacity>
+              {!isOnline && (
+                <Text style={{ color: "#5a5b62", fontSize: 12, textAlign: "center", marginBottom: 4 }}>
+                  {t("scanner.offlineHint")}
+                </Text>
+              )}
+            </>
           )}
 
           {hasFile && !isLoading && (
             <TouchableOpacity onPress={handleUploadPress} style={{ alignItems: "center", paddingVertical: 8 }}>
-              <Text style={{ color: "#8a8b91", fontSize: 13 }}>Byt fil</Text>
+              <Text style={{ color: "#8a8b91", fontSize: 13 }}>{t("scanner.changeFile")}</Text>
             </TouchableOpacity>
           )}
 
           {isLoading && (
             <View style={{ alignItems: "center", paddingVertical: 32 }}>
               <ActivityIndicator size="large" color={selectedOption.color} />
-              <Text style={{ color: "#8a8b91", marginTop: 12, fontSize: 14 }}>Analyserar...</Text>
+              <Text style={{ color: "#8a8b91", marginTop: 12, fontSize: 14 }}>{t("scanner.analyzing")}</Text>
             </View>
           )}
 
