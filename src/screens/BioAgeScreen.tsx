@@ -224,7 +224,7 @@ export default function BioAgeScreen({ navigation }: Props) {
   const deltaColor =
     estimate && estimate.delta <= 0 ? "#00E5C7" : "#ff5d6c";
   const deltaSign = estimate && estimate.delta <= 0 ? "−" : "+";
-  const deltaLabel = estimate && estimate.delta <= 0 ? "yngre" : "äldre";
+  const deltaLabel = estimate && estimate.delta <= 0 ? t("bioage.younger") : t("bioage.older");
   const confColor = estimate ? CONFIDENCE_COLORS[estimate.confidence] : "#8a8b91";
   const confLabel = estimate ? getConfidenceLabel(estimate.confidence, t) : "";
 
@@ -261,7 +261,7 @@ export default function BioAgeScreen({ navigation }: Props) {
             </Svg>
           </TouchableOpacity>
           <Text className="text-bio-text font-semibold" style={{ fontSize: 15 }}>
-            Biologisk ålder
+            {t("bioage.title")}
           </Text>
           <View style={{ width: 40 }} />
         </View>
@@ -304,7 +304,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                         className="text-bio-muted font-semibold uppercase mb-3"
                         style={{ fontSize: 11, letterSpacing: 1.2 }}
                       >
-                        Din biologiska ålder
+                        {t("bioage.yourBioAge")}
                       </Text>
                       <View className="flex-row items-end gap-2">
                         <Text
@@ -321,7 +321,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                           className="text-bio-muted font-semibold mb-3"
                           style={{ fontSize: 22 }}
                         >
-                          år
+                          {t("bioage.years")}
                         </Text>
                       </View>
 
@@ -338,7 +338,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                           }}
                         >
                           {deltaSign}
-                          {Math.abs(Math.round(estimate.delta))} år {deltaLabel} än kalenderåldern
+                          {Math.abs(Math.round(estimate.delta))} {t("bioage.years")} {deltaLabel} {t("bioage.thanChronological")}
                         </Text>
                       </View>
 
@@ -390,7 +390,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                       className="text-center mt-3"
                       style={{ fontSize: 11, color: "#4a4b55" }}
                     >
-                      Beräknad {formatDate(estimate.calculated_at)}
+                      {t("bioage.calculatedOn", { date: formatDate(estimate.calculated_at) })}
                     </Text>
                   </>
                 ) : (
@@ -411,13 +411,13 @@ export default function BioAgeScreen({ navigation }: Props) {
                       className="text-bio-muted font-semibold uppercase mt-4"
                       style={{ fontSize: 11, letterSpacing: 1.2 }}
                     >
-                      Din biologiska ålder
+                      {t("bioage.yourBioAge")}
                     </Text>
                     <Text
                       className="text-bio-muted text-center mt-3"
                       style={{ fontSize: 13, lineHeight: 20, maxWidth: 240 }}
                     >
-                      GPT-4o analyserar dina blodvärden, aktivitetsdata och profil för att estimera din biologiska ålder.
+                      {t("bioage.emptyDescription")}
                     </Text>
                   </View>
                 )}
@@ -441,7 +441,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                       className="font-semibold uppercase mb-3"
                       style={{ fontSize: 11, letterSpacing: 0.4, color: "#00E5C7" }}
                     >
-                      Skyddar
+                      {t("bioage.protects")}
                     </Text>
                     {estimate.positive_factors.length > 0 ? (
                       <View style={{ gap: 8 }}>
@@ -468,7 +468,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                       </View>
                     ) : (
                       <Text className="text-bio-faint" style={{ fontSize: 12 }}>
-                        Inga identifierade
+                        {t("bioage.noneIdentified")}
                       </Text>
                     )}
                   </View>
@@ -486,7 +486,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                       className="font-semibold uppercase mb-3"
                       style={{ fontSize: 11, letterSpacing: 0.4, color: "#ff5d6c" }}
                     >
-                      Påskyndar
+                      {t("bioage.accelerates")}
                     </Text>
                     {estimate.negative_factors.length > 0 ? (
                       <View style={{ gap: 8 }}>
@@ -513,7 +513,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                       </View>
                     ) : (
                       <Text className="text-bio-faint" style={{ fontSize: 12 }}>
-                        Inga identifierade
+                        {t("bioage.noneIdentified")}
                       </Text>
                     )}
                   </View>
@@ -549,15 +549,15 @@ export default function BioAgeScreen({ navigation }: Props) {
                             className="text-bio-muted"
                             style={{ fontSize: 12 }}
                           >
-                            Om du åtgärdar negativfaktorerna
+                            {t("bioage.ifYouAddressFactors")}
                           </Text>
                           <Text
                             className="text-bio-text font-bold mt-0.5"
                             style={{ fontSize: 16 }}
                           >
-                            Estimerad förbättring:{" "}
+                            {t("bioage.estimatedImprovement")}{" "}
                             <Text style={{ color: "#00E5C7" }}>
-                              −{Math.round(estimate.potential_improvement_years)} år
+                              −{Math.round(estimate.potential_improvement_years)} {t("bioage.years")}
                             </Text>
                           </Text>
                         </View>
@@ -596,10 +596,10 @@ export default function BioAgeScreen({ navigation }: Props) {
                             letterSpacing: 0.4,
                           }}
                         >
-                          Förbättringsradar
+                          {t("bioage.improvementRadar")}
                         </Text>
                         <Text style={{ fontSize: 12, color: "#4a4b55", marginTop: 2 }}>
-                          Biomarkörer sorterade efter avvikelse från optimalt
+                          {t("bioage.biomarkersRanked")}
                         </Text>
                       </View>
 
@@ -691,7 +691,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                                   <View style={{ alignItems: "center", paddingVertical: 16 }}>
                                     <ActivityIndicator color="#00E5C7" size="small" />
                                     <Text style={{ fontSize: 12, color: "#4a4b55", marginTop: 8 }}>
-                                      Hämtar forskning...
+                                      {t("bioage.fetchingResearch")}
                                     </Text>
                                   </View>
                                 ) : narrative ? (
@@ -717,7 +717,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                                         marginBottom: 8,
                                       }}
                                     >
-                                      Evidensbaserade åtgärder
+                                      {t("bioage.evidenceBasedActions")}
                                     </Text>
 
                                     <View style={{ gap: 6, marginBottom: 12 }}>
@@ -745,9 +745,9 @@ export default function BioAgeScreen({ navigation }: Props) {
                                           padding: 8,
                                         }}
                                       >
-                                        <Text style={{ fontSize: 10, color: "#4a4b55" }}>Tidslinje</Text>
+                                        <Text style={{ fontSize: 10, color: "#4a4b55" }}>{t("bioage.timeline")}</Text>
                                         <Text style={{ fontSize: 13, fontWeight: "700", color: "#f4f5f8", marginTop: 2 }}>
-                                          {narrative.timelineWeeks} veckor
+                                          {t("bioage.weeks", { count: narrative.timelineWeeks })}
                                         </Text>
                                       </View>
                                       <View
@@ -758,7 +758,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                                           padding: 8,
                                         }}
                                       >
-                                        <Text style={{ fontSize: 10, color: "#4a4b55" }}>Forskningsstöd</Text>
+                                        <Text style={{ fontSize: 10, color: "#4a4b55" }}>{t("bioage.evidenceSupport")}</Text>
                                         <Text
                                           style={{
                                             fontSize: 13,
@@ -789,12 +789,12 @@ export default function BioAgeScreen({ navigation }: Props) {
                                         lineHeight: 15,
                                       }}
                                     >
-                                      Baserat på publicerad forskning. Inte medicinsk rådgivning — konsultera läkare.
+                                      {t("bioage.researchDisclaimer")}
                                     </Text>
                                   </>
                                 ) : (
                                   <Text style={{ fontSize: 12, color: "#4a4b55" }}>
-                                    Kunde inte hämta data. Försök igen.
+                                    {t("bioage.fetchError")}
                                   </Text>
                                 )}
                               </View>
@@ -821,7 +821,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                         className="text-bio-muted font-semibold uppercase mb-3"
                         style={{ fontSize: 11, letterSpacing: 0.4 }}
                       >
-                        Saknas för högre precision
+                        {t("bioage.missingForPrecision")}
                       </Text>
                       <View className="flex-row flex-wrap gap-2">
                         {estimate.missing_key_biomarkers.map((m, i) => (
@@ -895,7 +895,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                         fontWeight: "600",
                       }}
                     >
-                      Analyserar...
+                      {t("bioage.analysing")}
                     </Text>
                   </View>
                 ) : (
@@ -916,7 +916,7 @@ export default function BioAgeScreen({ navigation }: Props) {
                   className="text-bio-muted text-center mt-3"
                   style={{ fontSize: 12 }}
                 >
-                  Kräver Premium
+                  {t("bioage.requiresPremium")}
                 </Text>
               )}
             </View>

@@ -255,6 +255,7 @@ function PlanPill({
 }
 
 function GlowHero() {
+  const { t } = useTranslation();
   return (
     <View style={{ alignItems: "center", paddingTop: 32, paddingBottom: 28 }}>
       {/* Glow orb */}
@@ -320,7 +321,7 @@ function GlowHero() {
           paddingHorizontal: 16,
         }}
       >
-        Optimera din hälsa{"\n"}med precision
+        {t("upgrade.heroHeadline")}
       </Text>
 
       <Text
@@ -332,16 +333,17 @@ function GlowHero() {
           paddingHorizontal: 28,
         }}
       >
-        Alla verktyg du behöver för att förstå och förbättra dina biomarkörer — på ett ställe.
+        {t("upgrade.heroSubheadline")}
       </Text>
     </View>
   );
 }
 
 function LockedCoachingCard({ topName }: { topName: string | null }) {
+  const { t } = useTranslation();
   const chipLabel = topName
-    ? `Baserat på ditt ${topName.toLowerCase()}`
-    : "Baserat på ditt prov";
+    ? t("upgrade.basedOn", { name: topName.toLowerCase() })
+    : t("upgrade.basedOnTest");
 
   return (
     <View
@@ -424,7 +426,7 @@ function LockedCoachingCard({ topName }: { topName: string | null }) {
             strokeLinejoin="round"
           />
         </Svg>
-        <Text style={{ color: "#8a8b91", fontSize: 12, fontWeight: "600" }}>Lås upp med Premium</Text>
+        <Text style={{ color: "#8a8b91", fontSize: 12, fontWeight: "600" }}>{t("upgrade.unlockWithPremium")}</Text>
       </View>
     </View>
   );
@@ -567,10 +569,10 @@ export default function UpgradeScreen({ navigation, route }: Props) {
                 marginBottom: 8,
               }}
             >
-              Din hälsoscore är klar
+              {t("upgrade.scanHeroTitle")}
             </Text>
             <Text style={{ color: "#8a8b91", fontSize: 14, textAlign: "center", lineHeight: 20 }}>
-              {`Hälsoscore: ${scanSummary.healthScore} · ${scanSummary.abnormalCount} värde${scanSummary.abnormalCount !== 1 ? "n" : ""} kräver uppmärksamhet`}
+              {t("upgrade.scanHeroSub", { score: scanSummary.healthScore, count: scanSummary.abnormalCount })}
             </Text>
             <View style={{ marginTop: 20, marginBottom: 8 }}>
               <HealthScoreRing
@@ -628,7 +630,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
               textAlign: "center",
             }}
           >
-            Välj plan
+            {t("upgrade.choosePlan")}
           </Text>
           <View style={{ flexDirection: "row", gap: 10 }}>
             <PlanPill
@@ -680,7 +682,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
               <ActivityIndicator color="#00211d" />
             ) : (
               <Text style={{ color: "#00211d", fontSize: 17, fontWeight: "800", letterSpacing: -0.3 }}>
-                Lås upp Premium
+                {t("upgrade.unlockPremium")}
               </Text>
             )}
           </TouchableOpacity>
@@ -693,7 +695,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
               style={{ paddingVertical: 10 }}
             >
               <Text style={{ color: "#5a5b62", fontSize: 13, opacity: isBusy ? 0.4 : 1 }}>
-                Kanske senare
+                {t("upgrade.maybeLater")}
               </Text>
             </TouchableOpacity>
 
@@ -713,7 +715,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
                     opacity: isBusy ? 0.4 : 1,
                   }}
                 >
-                  Återställ tidigare köp
+                  {t("upgrade.restore")}
                 </Text>
               )}
             </TouchableOpacity>
@@ -728,7 +730,23 @@ export default function UpgradeScreen({ navigation, route }: Props) {
               lineHeight: 17,
             }}
           >
-            Avsluta prenumerationen när som helst.{"\n"}Betalning sker via App Store / Google Play.
+            {t("upgrade.cancelAnytime")}
+          </Text>
+
+          <Text style={{ color: "#2e2f38", fontSize: 11, textAlign: "center", marginTop: 10, lineHeight: 18 }}>
+            <Text
+              style={{ color: "#3a3b46", textDecorationLine: "underline" }}
+              onPress={() => navigation.push("Legal", { type: "privacy" })}
+            >
+              {t("legal.privacyTitle")}
+            </Text>
+            {"  ·  "}
+            <Text
+              style={{ color: "#3a3b46", textDecorationLine: "underline" }}
+              onPress={() => navigation.push("Legal", { type: "terms" })}
+            >
+              {t("legal.termsTitle")}
+            </Text>
           </Text>
         </View>
       </ScrollView>

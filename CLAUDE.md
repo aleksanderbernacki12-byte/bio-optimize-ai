@@ -45,7 +45,8 @@ RootStack
 ├── Compare       (CompareScreen)        ← jämför biomarkörer mellan perioder
 ├── Upgrade       (UpgradeScreen)        ← premium-köp (RevenueCat IAP)
 ├── BioAge        (BioAgeScreen)         ← biologisk ålder
-└── BodyMap       (BodyMapScreen)        ← interaktiv SVG-kroppskarta med organstatus
+├── BodyMap       (BodyMapScreen)        ← interaktiv SVG-kroppskarta med organstatus
+└── Legal         (LegalScreen)          ← juridik: privacy policy, terms, disclaimer
 ```
 
 **CompareScreen-ingångspunkter:** HomeScreen (knapp bredvid Activity) + DashboardScreen (teal-knapp i header).
@@ -57,6 +58,8 @@ RootStack
 **`Results`-param:** `{ scanResult: HealthDocumentScanResult; scannedAt: string }`
 
 **`Dashboard`-param:** `{ initialCategory?: BiomarkerCategory } | undefined` — sätts av BodyMapScreen vid organpress för att förvälja kategorifilter.
+
+**`Legal`-param:** `{ type: "privacy" | "terms" | "disclaimer" }` — navigeras till från ProfileScreen ("Juridik"-sektion). AuthScreen saknar navigation-prop (renderas utanför NavigationContainer) och använder `Linking.openURL()` för juridiklänkar istället.
 
 ---
 
@@ -138,6 +141,7 @@ Alla AI-funktioner följer mönstret: system-prompt (svenska) → JSON-formatera
 | `get-intervention` | Returnerar interventionsplan för en enskild biomarkör |
 | `calculate-bio-age` | Beräknar biologisk ålder, returnerar JSON direkt |
 | `trigger-background-ai` | Fire-and-forget: kör coaching + korrelationer + bio-ålder parallellt, sparar till DB |
+| `delete-user` | GDPR-kontoborttagning: verifierar JWT → `supabase.auth.admin.deleteUser()` via service role key |
 
 Alla funktioner accepterar `language?: string` i request body och appender en engelsk override-instruktion till system-prompten om `language === "en"`.
 
@@ -283,6 +287,22 @@ Nyckelgrupp `"organs"` i `en.json` och `sv.json`: `heart`, `liver`, `kidneys`, `
 
 ---
 
+## Juridik (`src/screens/LegalScreen.tsx`)
+
+`LegalScreen` visar in-app juridiktexter utan extern URL. Param `type` styr vilken text som renderas:
+
+| type | i18n-nyckel (titel) | i18n-nyckel (brödtext) |
+|---|---|---|
+| `"disclaimer"` | `legal.disclaimerTitle` | `legal.disclaimerFull` |
+| `"privacy"` | `legal.privacyTitle` | `legal.privacyFull` |
+| `"terms"` | `legal.termsTitle` | `legal.termsFull` |
+
+**i18n-namespace `"legal"`** i `en.json` och `sv.json`: `sectionTitle`, `disclaimerTitle`, `privacyTitle`, `termsTitle`, `termsShortLink`, `disclaimerShort`, `disclaimerFull`, `privacyFull`, `termsFull`.
+
+**Platshållare att fylla i:** `[Your Name/Company Name]` och `[your@email.com]` förekommer i `privacyFull` och `termsFull` i båda locale-filerna.
+
+---
+
 ## TrendScreen — wearable overlay & korrelation
 
 `TrendScreen` visar biomarkörhistorik med ett valbart aktivitetsoverlay (HRV, vilopuls, sömn, steg) plottat som en streckad amber-linje i samma SVG-graf. X-axeln är datumbaserad (inte index-baserad) så att glesa biomarkörpunkter och täta aktivitetsloggar kan samplottas korrekt.
@@ -292,14 +312,19 @@ Pearson-korrelation beräknas mellan biomarkörpunkter och närmaste aktivitetsl
 ---
 
 ## Vad som återstår före distribution
-- Fyll i `RC_API_KEY_IOS` och `RC_API_KEY_ANDROID` i `purchases.ts`
-- Native build via `eas build` (HealthKit, Health Connect och RevenueCat kräver native)
-- App Store Connect / Google Play-konton + app-registrering
-- Privacy policy (GDPR-kompatibel, publikt hostad URL) — krävs av stores och för HealthKit-tillstånd
-- Komplett kontoborttagning: `bio_age_estimates` saknas i ProfileScreen-deletion + Edge Function för `supabase.auth.admin.deleteUser()` behöver skapas
-- Fixa `formatDate` i BioAgeScreen (hårdkodad `"sv-SE"` locale — bör använda `i18n.language`)
-- Lägg till `bundleIdentifier` (iOS) och `package` (Android) i `app.json` + skapa `eas.json`
+
+### Kodblockers (väntar på användarens konton/nycklar)
+- Lägg till `bundleIdentifier` (iOS) och `package` (Android) i `app.json` + skapa `eas.json` — **blockerat av Apple/Google-registrering**
+- Fyll i `RC_API_KEY_IOS` och `RC_API_KEY_ANDROID` i `purchases.ts` — **hämtas från RevenueCat-dashboarden**
+
+### Manuella åtgärder (kräver inga kodändringar)
+- Fyll i `[Your Name/Company Name]` och `[your@email.com]` i `src/i18n/locales/en.json` + `sv.json` (alla `legal.*Full`-nycklar)
+- Uppdatera `PRIVACY_POLICY_URL` / `TERMS_URL` i `src/screens/AuthScreen.tsx` till publika URL:er
+- Hosta Privacy Policy och Terms på publik URL (krävs av App Store, Google Play, HealthKit)
 - Verifiera att `OPENAI_API_KEY` är satt i Supabase Edge Function secrets
+- Deploya `delete-user` Edge Function: `supabase functions deploy delete-user`
+- Registrera app i App Store Connect + Google Play Console
+- Native build via `eas build` (HealthKit, Health Connect och RevenueCat kräver native)
 
 ---
 

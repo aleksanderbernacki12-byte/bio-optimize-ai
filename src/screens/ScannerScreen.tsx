@@ -162,7 +162,7 @@ export default function ScannerScreen({ navigation }: Props) {
             <Path d="M15 5l-7 7 7 7" stroke="#f4f5f8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </Svg>
         </TouchableOpacity>
-        <Text style={{ color: "#f4f5f8", fontSize: 15, fontWeight: "600" }}>Ladda upp hälsodokument</Text>
+        <Text style={{ color: "#f4f5f8", fontSize: 15, fontWeight: "600" }}>{t("scanner.uploadTitle")}</Text>
         <View style={{ width: 40 }} />
       </View>
 

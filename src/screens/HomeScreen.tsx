@@ -41,16 +41,16 @@ const DOC_TYPE_COLORS: Record<string, string> = {
 
 type Props = TabScreenProps<"Home">;
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("sv-SE", {
+function formatDate(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 }
 
-function todayFormatted(): string {
-  return new Date().toLocaleDateString("sv-SE", {
+function todayFormatted(locale: string): string {
+  return new Date().toLocaleDateString(locale, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -191,7 +191,7 @@ function ScoreRing({ score, size = 88 }: { score: number; size?: number }) {
 }
 
 export default function HomeScreen({ navigation }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const DOC_TYPE_LABELS = getDocTypeLabels(t);
   const { data: biomarkerRows, isLoading: isLoadingBio } = useQuery({
     queryKey: ["home_latest_scan"],
@@ -316,13 +316,13 @@ export default function HomeScreen({ navigation }: Props) {
         <View className="flex-row justify-between items-center mb-5 px-1">
           <View>
             <Text className="text-bio-muted" style={{ fontSize: 13, fontWeight: "500" }}>
-              {capitalizeFirst(todayFormatted())}
+              {capitalizeFirst(todayFormatted(i18n.language))}
             </Text>
             <Text
               className="text-bio-text font-bold mt-0.5"
               style={{ fontSize: 26, letterSpacing: -0.6 }}
             >
-              {firstName ? `Hej, ${firstName}` : "Hej!"}
+              {firstName ? t("home.greetingNamed", { name: firstName }) : t("home.greeting")}
             </Text>
           </View>
           <TouchableOpacity onPress={() => navigation.navigate("Profile")}>
@@ -370,7 +370,7 @@ export default function HomeScreen({ navigation }: Props) {
                 {t("home.latestMeasurement")}
               </Text>
               <Text className="text-bio-text mt-1" style={{ fontSize: 13 }}>
-                {latestDate ? `${formatDate(latestDate)} · ${t("home.biomarkersCount", { count: latestScanCount })}` : t("home.noData")}
+                {latestDate ? `${formatDate(latestDate, i18n.language)} · ${t("home.biomarkersCount", { count: latestScanCount })}` : t("home.noData")}
               </Text>
             </View>
             {latestDate && (
@@ -424,7 +424,7 @@ export default function HomeScreen({ navigation }: Props) {
               </View>
               <View className="flex-1">
                 <Text className="text-bio-muted" style={{ fontSize: 12, fontWeight: "500" }}>
-                  Hälsoindex
+                  {t("home.healthIndex")}
                 </Text>
                 <View className="flex-row items-baseline gap-1.5 mt-1">
                   <Text
@@ -490,10 +490,10 @@ export default function HomeScreen({ navigation }: Props) {
                 className="text-bio-muted font-semibold uppercase"
                 style={{ fontSize: 12, letterSpacing: 0.4 }}
               >
-                Hälsokategorier
+                {t("home.healthCategories")}
               </Text>
               <Text style={{ fontSize: 11, color: "#2e2f38" }}>
-                {categoryScores.length} kategorier
+                {t("home.categoryCount", { count: categoryScores.length })}
               </Text>
             </View>
             <ScrollView
@@ -526,7 +526,7 @@ export default function HomeScreen({ navigation }: Props) {
                   className="text-bio-muted font-semibold uppercase"
                   style={{ fontSize: 11, letterSpacing: 0.4 }}
                 >
-                  Biologisk ålder
+                  {t("bioage.title")}
                 </Text>
                 <View className="flex-row items-baseline gap-1.5 mt-1">
                   <Text
@@ -536,7 +536,7 @@ export default function HomeScreen({ navigation }: Props) {
                     {Math.round(bioAge.biological_age)}
                   </Text>
                   <Text className="text-bio-muted" style={{ fontSize: 14 }}>
-                    år
+                    {t("bioage.years")}
                   </Text>
                 </View>
               </View>
@@ -560,14 +560,14 @@ export default function HomeScreen({ navigation }: Props) {
                     }}
                   >
                     {bioAge.delta <= 0 ? "−" : "+"}
-                    {Math.abs(Math.round(bioAge.delta))} år
+                    {Math.abs(Math.round(bioAge.delta))} {t("bioage.years")}
                   </Text>
                 </View>
                 <Text
                   className="text-bio-muted text-center mt-1"
                   style={{ fontSize: 10 }}
                 >
-                  {bioAge.delta <= 0 ? "biologiskt yngre" : "biologiskt äldre"}
+                  {bioAge.delta <= 0 ? t("bioage.biologicallyYounger") : t("bioage.biologicallyOlder")}
                 </Text>
               </View>
             </View>
@@ -578,13 +578,13 @@ export default function HomeScreen({ navigation }: Props) {
                   className="text-bio-muted font-semibold uppercase"
                   style={{ fontSize: 11, letterSpacing: 0.4 }}
                 >
-                  Biologisk ålder
+                  {t("bioage.title")}
                 </Text>
                 <Text
                   className="text-bio-text font-semibold mt-1"
                   style={{ fontSize: 14 }}
                 >
-                  Beräkna din biologiska ålder →
+                  {t("home.calculateBioAge")}
                 </Text>
               </View>
               <Text
@@ -616,7 +616,7 @@ export default function HomeScreen({ navigation }: Props) {
             className="font-semibold"
             style={{ color: "#00211d", fontSize: 16, letterSpacing: -0.1 }}
           >
-            + Ladda upp dokument
+            {t("home.uploadDocument")}
           </Text>
         </TouchableOpacity>
 
@@ -628,7 +628,7 @@ export default function HomeScreen({ navigation }: Props) {
                 className="text-bio-muted font-semibold uppercase"
                 style={{ fontSize: 12, letterSpacing: 0.4 }}
               >
-                Trender
+                {t("home.trends")}
               </Text>
             </View>
             <View className="flex-row flex-wrap gap-2 mb-3">
@@ -691,21 +691,21 @@ export default function HomeScreen({ navigation }: Props) {
                 className="text-bio-muted font-semibold uppercase"
                 style={{ fontSize: 12, letterSpacing: 0.4 }}
               >
-                Senaste dokument
+                {t("home.recentDocuments")}
               </Text>
               <TouchableOpacity onPress={() => navigation.navigate("Dashboard")}>
                 <Text className="text-bio-accent font-semibold" style={{ fontSize: 13 }}>
-                  Visa alla
+                  {t("home.viewAll")}
                 </Text>
               </TouchableOpacity>
             </View>
             <View style={{ gap: 8, marginBottom: 12 }}>
               {recentDocs.map((doc) => {
                 const color = DOC_TYPE_COLORS[doc.document_type] ?? "#00E5C7";
-                const label = DOC_TYPE_LABELS[doc.document_type] ?? "Hälsodokument";
+                const label = DOC_TYPE_LABELS[doc.document_type] ?? t("home.healthDocument");
                 const abnormal = doc.health_metrics.filter((m) => m.is_abnormal).length;
                 const total = doc.health_metrics.length;
-                const dateStr = new Date(doc.document_date).toLocaleDateString("sv-SE", {
+                const dateStr = new Date(doc.document_date).toLocaleDateString(i18n.language, {
                   month: "short",
                   day: "numeric",
                 });
@@ -743,7 +743,7 @@ export default function HomeScreen({ navigation }: Props) {
                         {label}
                       </Text>
                       <Text style={{ fontSize: 11, color: "#4a4b55", marginTop: 1 }}>
-                        {dateStr} · {total} mätvärden
+                        {dateStr} · {t("home.metricsCount", { count: total })}
                       </Text>
                     </View>
                     {abnormal > 0 ? (
@@ -756,7 +756,7 @@ export default function HomeScreen({ navigation }: Props) {
                         }}
                       >
                         <Text style={{ fontSize: 11, color: "#ff5d6c", fontWeight: "600" }}>
-                          {abnormal} avv.
+                          {t("home.abnormalShort", { count: abnormal })}
                         </Text>
                       </View>
                     ) : total > 0 ? (
@@ -787,7 +787,7 @@ export default function HomeScreen({ navigation }: Props) {
           </Text>
           <TouchableOpacity onPress={() => navigation.navigate("Coaching")}>
             <Text className="text-bio-accent font-semibold" style={{ fontSize: 13 }}>
-              Visa allt
+              {t("home.viewAll")}
             </Text>
           </TouchableOpacity>
         </View>
@@ -817,13 +817,13 @@ export default function HomeScreen({ navigation }: Props) {
                 className="text-bio-muted font-semibold uppercase"
                 style={{ fontSize: 11, letterSpacing: 0.6 }}
               >
-                Personlig rekommendation
+                {t("home.personalRecommendation")}
               </Text>
               <Text
                 className="text-bio-text font-semibold mt-1"
                 style={{ fontSize: 15, lineHeight: 21 }}
               >
-                Öppna AI Coach för insikter om dina värden.
+                {t("home.aiCoachTeaser")}
               </Text>
             </View>
           </View>
@@ -888,7 +888,7 @@ export default function HomeScreen({ navigation }: Props) {
 
         {/* Logout */}
         <TouchableOpacity className="items-center" onPress={handleLogout}>
-          <Text className="text-bio-faint" style={{ fontSize: 12 }}>Logga ut</Text>
+          <Text className="text-bio-faint" style={{ fontSize: 12 }}>{t("home.logout")}</Text>
         </TouchableOpacity>
 
       </ScrollView>

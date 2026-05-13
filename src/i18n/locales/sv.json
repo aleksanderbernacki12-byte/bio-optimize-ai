@@ -118,7 +118,22 @@
     "biomarkersCount": "{{count}} biomarkörer",
     "abnormalCount": "{{count}} avvikande",
     "optimalOf": "{{optimal}} av {{total}} optimala",
-    "markerCount": "{{count}} markörer"
+    "markerCount": "{{count}} markörer",
+    "greetingNamed": "Hej, {{name}}",
+    "healthIndex": "Hälsoindex",
+    "healthCategories": "Hälsokategorier",
+    "categoryCount": "{{count}} kategorier",
+    "calculateBioAge": "Beräkna din biologiska ålder →",
+    "uploadDocument": "+ Ladda upp dokument",
+    "trends": "Trender",
+    "recentDocuments": "Senaste dokument",
+    "viewAll": "Visa alla",
+    "healthDocument": "Hälsodokument",
+    "metricsCount": "{{count}} mätvärden",
+    "abnormalShort": "{{count}} avv.",
+    "personalRecommendation": "Personlig rekommendation",
+    "aiCoachTeaser": "Öppna AI Coach för insikter om dina värden.",
+    "logout": "Logga ut"
   },
   "dashboard": {
     "title": "Hälsodokument",
@@ -199,6 +214,7 @@
     "noBiomarkers": "Inga biomarkörer hittades. Försök med en tydligare bild.",
     "ocrFailed": "OCR misslyckades.",
     "autoLabel": "Auto",
+    "uploadTitle": "Ladda upp hälsodokument",
     "hints": {
       "auto": "AI identifierar typen automatiskt",
       "blood_test": "Hb, ferritin, TSH, kolesterol m.fl.",
@@ -237,7 +253,16 @@
     "shareAsPdf": "Dela som PDF",
     "abnormalValues": "{{count}} avvikande värden",
     "normalFor": "Normalt: {{value}}",
-    "shareDialogTitle": "Dela blodprovsresultat"
+    "shareDialogTitle": "Dela blodprovsresultat",
+    "pdf": {
+      "bloodTestTitle": "Blodprovsresultat",
+      "dateLabel": "Datum",
+      "generatedBy": "Genererat av Bio·AI",
+      "colBiomarker": "Biomarkör",
+      "colValue": "Värde",
+      "colReference": "Referensintervall",
+      "colStatus": "Status"
+    }
   },
   "bioage": {
     "title": "Biologisk ålder",
@@ -257,7 +282,29 @@
       "high": "Hög precision",
       "medium": "Medel precision",
       "low": "Låg precision"
-    }
+    },
+    "yourBioAge": "Din biologiska ålder",
+    "years": "år",
+    "thanChronological": "än kalenderåldern",
+    "calculatedOn": "Beräknad {{date}}",
+    "emptyDescription": "GPT-4o analyserar dina blodvärden, aktivitetsdata och profil för att estimera din biologiska ålder.",
+    "protects": "Skyddar",
+    "accelerates": "Påskyndar",
+    "noneIdentified": "Inga identifierade",
+    "ifYouAddressFactors": "Om du åtgärdar negativfaktorerna",
+    "estimatedImprovement": "Estimerad förbättring:",
+    "improvementRadar": "Förbättringsradar",
+    "biomarkersRanked": "Biomarkörer sorterade efter avvikelse från optimalt",
+    "fetchingResearch": "Hämtar forskning...",
+    "evidenceBasedActions": "Evidensbaserade åtgärder",
+    "timeline": "Tidslinje",
+    "weeks": "{{count}} veckor",
+    "evidenceSupport": "Forskningsstöd",
+    "researchDisclaimer": "Baserat på publicerad forskning. Inte medicinsk rådgivning — konsultera läkare.",
+    "fetchError": "Kunde inte hämta data. Försök igen.",
+    "missingForPrecision": "Saknas för högre precision",
+    "analysing": "Analyserar...",
+    "requiresPremium": "Kräver Premium"
   },
   "activity": {
     "title": "Aktivitet",
@@ -327,7 +374,19 @@
     "tryAgainLater": "Försök igen om en stund.",
     "noRestorePurchases": "Inga köp hittades",
     "noRestoreMessage": "Vi hittade inga tidigare Premium-köp kopplade till ditt konto.",
-    "restore": "Återställ köp"
+    "restore": "Återställ köp",
+    "heroHeadline": "Optimera din hälsa\nmed precision",
+    "heroSubheadline": "Alla verktyg du behöver för att förstå och förbättra dina biomarkörer — på ett ställe.",
+    "scanHeroTitle": "Din hälsoscore är klar",
+    "scanHeroSub": "Hälsoscore: {{score}} · {{count}} värden kräver uppmärksamhet",
+    "personalHealthPlan": "Din personliga hälsoplan",
+    "basedOn": "Baserat på ditt {{name}}",
+    "basedOnTest": "Baserat på ditt prov",
+    "unlockWithPremium": "Lås upp med Premium",
+    "choosePlan": "Välj plan",
+    "unlockPremium": "Lås upp Premium",
+    "maybeLater": "Kanske senare",
+    "cancelAnytime": "Avsluta prenumerationen när som helst.\nBetalning sker via App Store / Google Play."
   },
   "compare": {
     "title": "Jämför",

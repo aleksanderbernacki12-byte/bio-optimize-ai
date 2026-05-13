@@ -94,16 +94,26 @@ function formatCategory(cat: string): string {
   return cat.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-const PDF_CATEGORY_LABELS: Record<string, string> = {
-  iron: "Järn", vitamins: "Vitaminer", hormones: "Hormoner",
-  inflammation: "Inflammation", metabolic: "Metabol", cardiovascular: "Kardiovaskulärt",
+type PdfStrings = {
+  title: string;
+  dateLabel: string;
+  generatedBy: string;
+  colBiomarker: string;
+  colValue: string;
+  colReference: string;
+  colStatus: string;
+  normal: string;
+  abnormal: string;
 };
 
 function buildPdfHtml(
   grouped: Record<string, OcrBiomarker[]>,
-  scannedAt: string
+  scannedAt: string,
+  locale: string,
+  categoryLabels: Record<string, string>,
+  s: PdfStrings,
 ): string {
-  const dateStr = new Date(scannedAt).toLocaleDateString("sv-SE", {
+  const dateStr = new Date(scannedAt).toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -111,8 +121,7 @@ function buildPdfHtml(
 
   const categorySections = Object.entries(grouped)
     .map(([category, biomarkers]) => {
-      const categoryLabel =
-        PDF_CATEGORY_LABELS[category] ?? category;
+      const categoryLabel = categoryLabels[category] ?? category;
       const rows = biomarkers
         .map((b) => {
           const inRange = b.value >= b.referenceMin && b.value <= b.referenceMax;
@@ -122,21 +131,21 @@ function buildPdfHtml(
               <td>${label}</td>
               <td style="font-weight:600;color:${inRange ? "#00875a" : "#dc2626"}">${b.value} ${b.unit}</td>
               <td style="color:#666">${b.referenceMin}–${b.referenceMax} ${b.unit}</td>
-              <td style="color:${inRange ? "#00875a" : "#dc2626"};font-weight:600">${inRange ? "Normal" : "Avvikande"}</td>
+              <td style="color:${inRange ? "#00875a" : "#dc2626"};font-weight:600">${inRange ? s.normal : s.abnormal}</td>
             </tr>`;
         })
         .join("");
       return `
         <h2>${categoryLabel}</h2>
         <table>
-          <thead><tr><th>Biomarkör</th><th>Värde</th><th>Referensintervall</th><th>Status</th></tr></thead>
+          <thead><tr><th>${s.colBiomarker}</th><th>${s.colValue}</th><th>${s.colReference}</th><th>${s.colStatus}</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>`;
     })
     .join("");
 
   return `<!DOCTYPE html>
-<html lang="sv">
+<html lang="${locale}">
 <head>
   <meta charset="utf-8">
   <style>
@@ -151,10 +160,10 @@ function buildPdfHtml(
   </style>
 </head>
 <body>
-  <h1>Blodprovsresultat</h1>
-  <p class="subtitle">Datum: ${dateStr} &nbsp;·&nbsp; Bio·AI</p>
+  <h1>${s.title}</h1>
+  <p class="subtitle">${s.dateLabel}: ${dateStr} &nbsp;·&nbsp; Bio·AI</p>
   ${categorySections}
-  <p class="footer">Genererat av Bio·AI · ${new Date().toLocaleDateString("sv-SE")}</p>
+  <p class="footer">${s.generatedBy} · ${new Date().toLocaleDateString(locale)}</p>
 </body>
 </html>`;
 }
@@ -219,7 +228,7 @@ function BioRefBar({ value, min, max, inRange, color = "#00E5C7" }: {
 }
 
 export default function ResultsScreen({ route, navigation }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { scanResult, scannedAt } = route.params;
   const queryClient = useQueryClient();
   const { isPremium } = usePremium();
@@ -360,7 +369,17 @@ export default function ResultsScreen({ route, navigation }: Props) {
     }
     setIsSharing(true);
     try {
-      const html = buildPdfHtml(grouped, scannedAt);
+      const html = buildPdfHtml(grouped, scannedAt, i18n.language, CATEGORY_LABELS, {
+        title: t("results.pdf.bloodTestTitle"),
+        dateLabel: t("results.pdf.dateLabel"),
+        generatedBy: t("results.pdf.generatedBy"),
+        colBiomarker: t("results.pdf.colBiomarker"),
+        colValue: t("results.pdf.colValue"),
+        colReference: t("results.pdf.colReference"),
+        colStatus: t("results.pdf.colStatus"),
+        normal: t("common.normal"),
+        abnormal: t("common.abnormal"),
+      });
       const { uri } = await Print.printToFileAsync({ html });
       await Sharing.shareAsync(uri, {
         mimeType: "application/pdf",
@@ -463,13 +482,13 @@ export default function ResultsScreen({ route, navigation }: Props) {
     }
   }
 
-  const date = new Date(scannedAt).toLocaleDateString("sv-SE", {
+  const date = new Date(scannedAt).toLocaleDateString(i18n.language, {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 
-  const docTypeLabel = DOCUMENT_TYPE_LABELS[scanResult.documentType] ?? "Hälsodokument";
+  const docTypeLabel = DOCUMENT_TYPE_LABELS[scanResult.documentType] ?? t("home.healthDocument");
 
   return (
     <SafeAreaView className="flex-1 bg-bio-dark">
@@ -986,7 +1005,7 @@ function MetricCard({
           {isExplaining && !explanation ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
               <ActivityIndicator size="small" color="#ff5d6c" />
-              <Text style={{ color: "#8a8b91", fontSize: 12 }}>Analyserar...</Text>
+              <Text style={{ color: "#8a8b91", fontSize: 12 }}>{t("results.analysing")}</Text>
             </View>
           ) : explanation ? (
             <>
