@@ -1,7 +1,11 @@
 import * as Notifications from "expo-notifications";
+import i18n from "../i18n";
 
 const BLOOD_TEST_REMINDER_ID = "blood-test-reminder";
 const ACTIVITY_REMINDER_ID = "activity-reminder";
+
+const t = (key: string, opts?: Record<string, unknown>) =>
+  i18n.t(key, { ns: "translation", ...opts });
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -31,12 +35,12 @@ export async function notifyAbnormalValues(
 
   const count = abnormalLabels.length;
   const preview = abnormalLabels.slice(0, 3).join(", ");
-  const suffix = abnormalLabels.length > 3 ? ` +${abnormalLabels.length - 3} till` : "";
+  const suffix = count > 3 ? t("notifyAbnormalSuffix", { count: count - 3 }) : "";
 
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: `${count} avvikande ${count === 1 ? "värde" : "värden"} hittade`,
-      body: `${preview}${suffix} ligger utanför referensintervallet.`,
+      title: t("notifyAbnormalTitle", { count }),
+      body: t("notifyAbnormalBody", { preview, suffix }),
       data: { screen: "Coaching" },
     },
     trigger: null,
@@ -54,8 +58,8 @@ export async function scheduleBloodTestReminder(): Promise<void> {
   await Notifications.scheduleNotificationAsync({
     identifier: BLOOD_TEST_REMINDER_ID,
     content: {
-      title: "Dags för ett nytt blodprov!",
-      body: "Det är 3 månader sedan din senaste mätning. Boka en tid för uppföljning.",
+      title: t("notifyBloodTestTitle"),
+      body: t("notifyBloodTestBody"),
       data: { screen: "Dashboard" },
     },
     trigger: {
@@ -73,8 +77,8 @@ export async function scheduleActivityReminder(): Promise<void> {
   await Notifications.scheduleNotificationAsync({
     identifier: ACTIVITY_REMINDER_ID,
     content: {
-      title: "Glöm inte logga aktiviteten idag!",
-      body: "HRV, sömn och steg hjälper AI Coaching ge dig bättre råd.",
+      title: t("notifyActivityTitle"),
+      body: t("notifyActivityBody"),
       data: { screen: "Activity" },
     },
     trigger: {
