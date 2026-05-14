@@ -1,0 +1,25 @@
+appId: com.biooptimize.dev
+---
+# Verifierar att alla fyra tab-knappar navigerar rätt
+- launchApp
+- waitForAnimationToEnd
+
+# Dashboard
+- tapOn: "Dashboard"
+- waitForAnimationToEnd
+- assertVisible: "Dashboard"
+
+# Coaching
+- tapOn: "Coaching"
+- waitForAnimationToEnd
+- assertVisible: "AI Coaching"
+
+# Profil
+- tapOn: "Profil"
+- waitForAnimationToEnd
+- assertVisible: "Profil"
+
+# Hem
+- tapOn: "Hem"
+- waitForAnimationToEnd
+- assertVisible: "Biologisk ålder"

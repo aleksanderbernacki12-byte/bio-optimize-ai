@@ -1,0 +1,15 @@
+appId: com.biooptimize.dev
+---
+# Verifierar att BodyMap öppnas och att organtryck navigerar till Dashboard
+- launchApp
+- waitForAnimationToEnd
+
+# Öppna BodyMap från Home
+- tapOn: "Kroppskarta"
+- waitForAnimationToEnd
+- assertVisible: "Kroppskarta"
+
+# Tryck på ett organ (hjärta) — ska navigera till Dashboard med filter
+- tapOn: "Hjärta"
+- waitForAnimationToEnd
+- assertVisible: "Dashboard"

@@ -1,0 +1,15 @@
+appId: com.biooptimize.dev
+---
+# Verifierar att inloggning fungerar och att man hamnar på Home-skärmen
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+- assertVisible: "E-post"
+- tapOn: "E-post"
+- inputText: "${TEST_EMAIL}"
+- tapOn: "Lösenord"
+- inputText: "${TEST_PASSWORD}"
+- hideKeyboard
+- tapOn: "Logga in"
+- waitForAnimationToEnd
+- assertVisible: "Biologisk ålder"

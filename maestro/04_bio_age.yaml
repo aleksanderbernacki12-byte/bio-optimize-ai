@@ -1,0 +1,15 @@
+appId: com.biooptimize.dev
+---
+# Verifierar att BioAge-skärmen öppnas och att bakknapp fungerar
+- launchApp
+- waitForAnimationToEnd
+
+- tapOn: "Beräkna din biologiska ålder →"
+- waitForAnimationToEnd
+- assertVisible: "Biologisk ålder"
+
+# Gå tillbaka till Home
+- tapOn:
+    point: "5%,5%"
+- waitForAnimationToEnd
+- assertVisible: "Beräkna din biologiska ålder →"

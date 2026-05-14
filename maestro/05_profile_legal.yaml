@@ -1,0 +1,39 @@
+appId: com.biooptimize.dev
+---
+# Verifierar juridiksektion i Profil och att LegalScreen öppnas korrekt
+- launchApp
+- waitForAnimationToEnd
+- tapOn: "Profil"
+- waitForAnimationToEnd
+- assertVisible: "Profil"
+
+# Juridiksektion ska vara synlig
+- assertVisible: "Juridik"
+- assertVisible: "Medicinsk ansvarsfriskrivning"
+- assertVisible: "Integritetspolicy"
+- assertVisible: "Användarvillkor"
+
+# Öppna disclaimer
+- tapOn: "Medicinsk ansvarsfriskrivning"
+- waitForAnimationToEnd
+- assertVisible: "Medicinsk ansvarsfriskrivning"
+- tapOn:
+    point: "5%,5%"
+- waitForAnimationToEnd
+
+# Öppna integritetspolicy
+- tapOn: "Integritetspolicy"
+- waitForAnimationToEnd
+- assertVisible: "Integritetspolicy"
+- tapOn:
+    point: "5%,5%"
+- waitForAnimationToEnd
+
+# Öppna användarvillkor
+- tapOn: "Användarvillkor"
+- waitForAnimationToEnd
+- assertVisible: "Användarvillkor"
+- tapOn:
+    point: "5%,5%"
+- waitForAnimationToEnd
+- assertVisible: "Profil"

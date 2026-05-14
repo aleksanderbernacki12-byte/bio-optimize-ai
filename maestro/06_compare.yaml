@@ -1,0 +1,14 @@
+appId: com.biooptimize.dev
+---
+# Verifierar att Compare-skärmen öppnas och stängs
+- launchApp
+- waitForAnimationToEnd
+
+- tapOn: "Jämför"
+- waitForAnimationToEnd
+- assertVisible: "Jämför"
+
+- tapOn:
+    point: "5%,5%"
+- waitForAnimationToEnd
+- assertVisible: "Biologisk ålder"

@@ -1,0 +1,16 @@
+appId: com.biooptimize.dev
+---
+# Verifierar att scannerflödet öppnas och att man kan gå tillbaka
+- launchApp
+- waitForAnimationToEnd
+
+# Öppna scanner från Home
+- tapOn: "Skanna nu"
+- waitForAnimationToEnd
+- assertVisible: "Skanna dokument"
+
+# Gå tillbaka
+- tapOn:
+    point: "5%,5%"
+- waitForAnimationToEnd
+- assertVisible: "Biologisk ålder"
