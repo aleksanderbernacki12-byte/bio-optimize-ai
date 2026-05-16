@@ -4,8 +4,8 @@ appId: com.biooptimize.dev
 - launchApp:
     clearState: true
 - waitForAnimationToEnd
-- assertVisible: "E-post"
-- tapOn: "E-post"
+- assertVisible: "Logga in"
+- tapOn: "namn@email.se"
 - inputText: "${TEST_EMAIL}"
 - tapOn: "Lösenord"
 - inputText: "${TEST_PASSWORD}"

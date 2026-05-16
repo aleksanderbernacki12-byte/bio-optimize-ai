@@ -65,6 +65,34 @@
       "skip": "Hoppa över"
     },
     "next": "Nästa",
+    "finish": "Kom igång",
+    "name": {
+      "title": "Vad heter du?",
+      "subtitle": "Vi använder ditt namn för att personalisera upplevelsen",
+      "placeholder": "Ditt fullständiga namn",
+      "error": "Ange ditt namn"
+    },
+    "dob": {
+      "title": "När är du född?",
+      "subtitle": "Används för att beräkna din biologiska ålder",
+      "placeholder": "ÅÅÅÅ-MM-DD",
+      "error": "Ange ett giltigt datum (ÅÅÅÅ-MM-DD)"
+    },
+    "sex": {
+      "title": "Biologiskt kön",
+      "subtitle": "Påverkar referensintervall för blodvärden",
+      "error": "Gör ett val för att fortsätta"
+    },
+    "heightStep": {
+      "title": "Hur lång är du?",
+      "subtitle": "Används för personliga hälsoberäkningar",
+      "error": "Ange en giltig längd (50–280 cm)"
+    },
+    "weightStep": {
+      "title": "Hur mycket väger du?",
+      "subtitle": "Används för personliga hälsoberäkningar",
+      "error": "Ange en giltig vikt (20–500 kg)"
+    },
     "consentText": "Jag samtycker till att Bio-Optimize AI behandlar mina hälsouppgifter (blodprov, aktivitet, biologiskt kön, ålder) i syfte att ge personliga hälsoinsikter. Krävs enligt GDPR.",
     "consentRequired": "Du måste godkänna villkoren för att fortsätta."
   },
@@ -109,6 +137,11 @@
     "deleteAccountConfirmMessage": "Tryck Bekräfta för att permanent radera ditt konto och all tillhörande hälsodata.",
     "language": "Språk",
     "sectionLanguage": "Språk"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "coaching": "Coaching",
+    "profile": "Profil"
   },
   "home": {
     "title": "Hem",

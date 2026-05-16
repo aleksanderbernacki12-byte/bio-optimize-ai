@@ -42,7 +42,9 @@
           "icon": "./assets/icon.png",
           "color": "#00E5C7"
         }
-      ]
+      ],
+      "expo-localization",
+      "expo-secure-store"
     ]
   }
 }

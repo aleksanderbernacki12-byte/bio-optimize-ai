@@ -79,9 +79,9 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
   const { t } = useTranslation();
   const TAB_LABELS: Record<keyof TabParamList, string> = {
     Home: t("home.title"),
-    Dashboard: "Data",
-    Coaching: "Coach",
-    Profile: t("profile.title"),
+    Dashboard: t("tabs.dashboard"),
+    Coaching: t("tabs.coaching"),
+    Profile: t("tabs.profile"),
   };
   const parentNav = navigation.getParent<NativeStackNavigationProp<RootStackParamList>>();
 

@@ -288,7 +288,7 @@ export default function CoachingScreen({ navigation }: Props) {
         <View className="px-5 pt-4 pb-5">
           <Text className="text-bio-muted" style={{ fontSize: 13 }}>{t("coaching.personalRecommendations")}</Text>
           <Text className="text-bio-text font-bold mt-0.5" style={{ fontSize: 28, letterSpacing: -0.7 }}>
-            AI Coach
+            {t("coaching.aiCoaching")}
           </Text>
         </View>
 

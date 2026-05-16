@@ -65,6 +65,34 @@
       "skip": "Skip"
     },
     "next": "Next",
+    "finish": "Get started",
+    "name": {
+      "title": "What's your name?",
+      "subtitle": "We'll use this to personalize your experience",
+      "placeholder": "Your full name",
+      "error": "Please enter your name"
+    },
+    "dob": {
+      "title": "When were you born?",
+      "subtitle": "Used to calculate your biological age",
+      "placeholder": "YYYY-MM-DD",
+      "error": "Please enter a valid date (YYYY-MM-DD)"
+    },
+    "sex": {
+      "title": "Biological sex",
+      "subtitle": "Affects reference ranges for blood markers",
+      "error": "Please make a selection"
+    },
+    "heightStep": {
+      "title": "How tall are you?",
+      "subtitle": "Used for personalized health calculations",
+      "error": "Please enter a valid height (50–280 cm)"
+    },
+    "weightStep": {
+      "title": "How much do you weigh?",
+      "subtitle": "Used for personalized health calculations",
+      "error": "Please enter a valid weight (20–500 kg)"
+    },
     "consentText": "I consent to Bio-Optimize AI processing my health data (blood tests, activity, biological sex, age) to provide personalized health insights. Required for GDPR compliance.",
     "consentRequired": "You must accept the terms to continue."
   },
@@ -109,6 +137,11 @@
     "deleteAccountConfirmMessage": "Press Confirm to permanently delete your account and all associated health data.",
     "language": "Language",
     "sectionLanguage": "Language"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "coaching": "Coaching",
+    "profile": "Profile"
   },
   "home": {
     "title": "Home",
