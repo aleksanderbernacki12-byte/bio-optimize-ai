@@ -108,6 +108,19 @@ export const BIOMARKER_LABELS: Record<string, string> = {
 };
 
 
+export const DOC_TYPE_COLORS: Record<string, string> = {
+  blood_test: "#00E5C7",
+  hormone_panel: "#c084fc",
+  urine_analysis: "#fbbf24",
+  ekg: "#f87171",
+  sleep_report: "#818cf8",
+  dxa_scan: "#34d399",
+  microbiome: "#fb923c",
+  radiology: "#94a3b8",
+  journal: "#64748b",
+  other: "#00E5C7",
+};
+
 export const COACHING_CATEGORIES = {
   training: "Träning",
   nutrition: "Kost",

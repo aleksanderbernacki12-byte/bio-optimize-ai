@@ -122,8 +122,8 @@ function InsightCard({ insight }: { insight: SavedInsight }) {
   );
 }
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("sv-SE", {
+function formatDate(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -131,7 +131,7 @@ function formatDate(iso: string): string {
 }
 
 export default function CoachingScreen({ navigation }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [savedInsights, setSavedInsights] = useState<SavedInsight[]>([]);
   const [newInsights, setNewInsights] = useState<CoachingInsight[]>([]);
   const [isLoadingSaved, setIsLoadingSaved] = useState(true);
@@ -414,7 +414,7 @@ export default function CoachingScreen({ navigation }: Props) {
                 className="text-bio-muted font-semibold uppercase mb-1"
                 style={{ fontSize: 11, letterSpacing: 0.4 }}
               >
-                {t("coaching.latestAnalysis", { date: formatDate(coachingInsights[0].generated_at) })}
+                {t("coaching.latestAnalysis", { date: formatDate(coachingInsights[0].generated_at, i18n.language) })}
               </Text>
             )}
             {coachingInsights.map((insight) => (

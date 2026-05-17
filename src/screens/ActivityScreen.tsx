@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
+  Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
@@ -74,7 +75,7 @@ function HeartIcon() {
 }
 
 export default function ActivityScreen({ navigation }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const FIELDS = getFields(t);
   const [form, setForm] = useState<FormState>({
     hrv: "",
@@ -91,6 +92,7 @@ export default function ActivityScreen({ navigation }: Props) {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [healthPermissionDenied, setHealthPermissionDenied] = useState(false);
 
   useEffect(() => {
     if (healthAvailable) handleHealthSync();
@@ -105,9 +107,11 @@ export default function ActivityScreen({ navigation }: Props) {
   async function handleHealthSync() {
     setIsSyncing(true);
     setSyncError(null);
+    setHealthPermissionDenied(false);
     try {
       const data = await fetchTodayHealth();
       if (!data) {
+        setHealthPermissionDenied(true);
         setSyncError(t("activity.noData"));
         return;
       }
@@ -127,7 +131,7 @@ export default function ActivityScreen({ navigation }: Props) {
             : f.active_calories,
       }));
       setSyncedAt(
-        new Date().toLocaleTimeString("sv-SE", {
+        new Date().toLocaleTimeString(i18n.language, {
           hour: "2-digit",
           minute: "2-digit",
         })
@@ -181,7 +185,7 @@ export default function ActivityScreen({ navigation }: Props) {
     }
   }
 
-  const today = new Date().toLocaleDateString("sv-SE", {
+  const today = new Date().toLocaleDateString(i18n.language, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -338,7 +342,38 @@ export default function ActivityScreen({ navigation }: Props) {
                   </View>
                 )}
 
-                {syncError && (
+                {healthPermissionDenied && (
+                  <View
+                    style={{
+                      marginTop: 10,
+                      backgroundColor: "rgba(245,158,11,0.08)",
+                      borderRadius: 10,
+                      padding: 12,
+                      gap: 8,
+                    }}
+                  >
+                    <Text style={{ color: "#F59E0B", fontSize: 12, lineHeight: 17 }}>
+                      {t("activity.noData")} {t("activity.permissionDeniedHint")}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => Linking.openSettings()}
+                      style={{
+                        alignSelf: "flex-start",
+                        paddingHorizontal: 12,
+                        paddingVertical: 6,
+                        borderRadius: 999,
+                        backgroundColor: "rgba(245,158,11,0.15)",
+                        borderWidth: 1,
+                        borderColor: "rgba(245,158,11,0.4)",
+                      }}
+                    >
+                      <Text style={{ color: "#F59E0B", fontSize: 12, fontWeight: "600" }}>
+                        {t("activity.openSettings")}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
+                {!healthPermissionDenied && syncError && (
                   <Text
                     style={{ color: "#ff5d6c", fontSize: 12, marginTop: 8 }}
                   >

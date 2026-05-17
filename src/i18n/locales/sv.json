@@ -176,6 +176,8 @@
     "abnormalShort": "{{count}} avv.",
     "personalRecommendation": "Personlig rekommendation",
     "aiCoachTeaser": "Öppna AI Coach för insikter om dina värden.",
+    "aiCoach": "AI Coach",
+    "aiCoaching": "AI Coaching",
     "logout": "Logga ut"
   },
   "dashboard": {
@@ -250,6 +252,8 @@
     "aiIdentifies": "AI identifierar typen automatiskt",
     "gptvision": "GPT-4o Vision identifierar och analyserar dokumentet",
     "photoDenied": "Åtkomst till fotobiblioteket nekades.",
+    "permissionDeniedMessage": "Tillåt åtkomst till fotobiblioteket i Inställningar för att ladda upp hälsodokument.",
+    "openSettings": "Öppna inställningar",
     "couldNotReadPdf": "Kunde inte läsa PDF-filen.",
     "analysisError": "Något gick fel vid analysen.",
     "shareBloodTest": "Dela blodprovsresultat",
@@ -366,6 +370,8 @@
     "activeCalories": "Aktiva kalorier",
     "sleepScore": "Sömnkvalitet",
     "noData": "Ingen hälsodata hittades för idag.",
+    "permissionDeniedHint": "Aktivera åtkomst till Apple Hälsa eller Health Connect i Inställningar för att synka automatiskt.",
+    "openSettings": "Öppna inställningar",
     "couldNotReadApple": "Kunde inte läsa från Apple Health.",
     "couldNotReadHealth": "Kunde inte läsa från Health Connect.",
     "appleHealth": "Apple Health",
@@ -496,9 +502,9 @@
     "termsTitle": "Användarvillkor",
     "termsShortLink": "Villkor",
     "disclaimerShort": "Bio-Optimize AI är ett pedagogiskt verktyg för datavisualisering. Appen ger inte medicinska diagnoser eller behandlingsrekommendationer. Rådgör alltid med en kvalificerad sjukvårdspersonal innan du gör livsstilsförändringar.",
-    "disclaimerFull": "Bio-Optimize AI är utformat som ett pedagogiskt verktyg för personlig hälsodatavisualisering och spårning. Det utgör inte medicinsk rådgivning, diagnos eller behandling. Informationen i appen är enbart i informations- och utbildningssyfte.\n\nRådgör alltid med en kvalificerad och licensierad sjukvårdspersonal innan du gör förändringar i din kost, träning, medicinering eller andra hälsorelaterade beslut baserade på data eller insikter från denna app.\n\n[Ditt Namn/Företagsnamn] frånsäger sig uttryckligen allt ansvar för hälsorelaterade beslut som fattas baserade på användning av denna applikation.",
-    "privacyFull": "Integritetspolicy\nSenast uppdaterad: 2026-05-13\n\nPersonuppgiftsansvarig: [Ditt Namn/Företagsnamn]\nKontakt: [din@epost.se]\n\n1. Data vi samlar in\nNamn, födelsedatum, biologiskt kön, längd, vikt, e-postadress samt hälsodata du laddar upp (blodprovssvar, aktivitetsmätningar, hälsodokument).\n\n2. Hur vi använder din data\nUteslutande för att tillhandahålla personliga hälsovisualiseringar och AI-genererade insikter. Vi säljer inte din data.\n\n3. AI-bearbetning\nOpenAI GPT-4o används för dokumentanalys och coachning. Hälsodata som skickas till AI är anonymiserad — ingen personligt identifierbar information (namn, e-post, födelsedatum) skickas till OpenAI.\n\n4. Datalagring & säkerhet\nAll data lagras i Supabase (EU-region), krypterad i vila och under överföring (TLS/AES-256).\n\n5. Dina rättigheter (GDPR)\nTillgång, rättelse, radering (rätten att bli glömd) och dataportabilitet. Radera all data permanent via Profil-skärmen.\n\n6. Datalagring\nBehålls tills kontot raderas. Vid radering tas all personlig data bort permanent.\n\n7. Tredjepartstjänster\n• Supabase (databas & autentisering)\n• OpenAI (AI-bearbetning)\n• RevenueCat (prenumerationer)\n\n8. Kontakt\n[din@epost.se]",
-    "termsFull": "Användarvillkor\nSenast uppdaterade: 2026-05-13\n\n1. Godkännande\nGenom att använda Bio-Optimize AI godkänner du dessa villkor. Om du inte godkänner, använd inte appen.\n\n2. Beskrivning av tjänsten\nBio-Optimize AI är ett personligt verktyg för hälsodatavisualisering och utbildning. Det är inte en medicinsk produkt och ger inte medicinsk rådgivning, diagnos eller behandling.\n\n3. Användarens ansvar\nDu ansvarar för att data du anger är korrekt. Förlita dig inte på denna app som ersättning för professionell medicinsk rådgivning. Du måste vara minst 18 år för att använda appen.\n\n4. Prenumerationer\nPremiumfunktioner är tillgängliga via automatiskt förnyad prenumeration genom App Store eller Google Play, hanterbara via enhetens prenumerationsinställningar.\n\n5. Ansvarsbegränsning\n[Ditt Namn/Företagsnamn] ansvarar inte för hälsorelaterade beslut som fattas baserade på data eller insikter från appen.\n\n6. Tillämplig lag\nSvensk rätt reglerar dessa villkor, utan att påverka dina rättigheter som konsument enligt tillämplig EU-rätt.\n\n7. Kontakt\n[din@epost.se]"
+    "disclaimerFull": "Bio-Optimize AI är utformat som ett pedagogiskt verktyg för personlig hälsodatavisualisering och spårning. Det utgör inte medicinsk rådgivning, diagnos eller behandling. Informationen i appen är enbart i informations- och utbildningssyfte.\n\nRådgör alltid med en kvalificerad och licensierad sjukvårdspersonal innan du gör förändringar i din kost, träning, medicinering eller andra hälsorelaterade beslut baserade på data eller insikter från denna app.\n\nAleksander Bernacki frånsäger sig uttryckligen allt ansvar för hälsorelaterade beslut som fattas baserade på användning av denna applikation.",
+    "privacyFull": "Integritetspolicy\nSenast uppdaterad: 2026-05-13\n\nPersonuppgiftsansvarig: Aleksander Bernacki\nKontakt: aleks.bernack@hotmail.com\n\n1. Data vi samlar in\nNamn, födelsedatum, biologiskt kön, längd, vikt, e-postadress samt hälsodata du laddar upp (blodprovssvar, aktivitetsmätningar, hälsodokument).\n\n2. Hur vi använder din data\nUteslutande för att tillhandahålla personliga hälsovisualiseringar och AI-genererade insikter. Vi säljer inte din data.\n\n3. AI-bearbetning\nOpenAI GPT-4o används för dokumentanalys och coachning. Hälsodata som skickas till AI är anonymiserad — ingen personligt identifierbar information (namn, e-post, födelsedatum) skickas till OpenAI.\n\n4. Datalagring & säkerhet\nAll data lagras i Supabase (EU-region), krypterad i vila och under överföring (TLS/AES-256).\n\n5. Dina rättigheter (GDPR)\nTillgång, rättelse, radering (rätten att bli glömd) och dataportabilitet. Radera all data permanent via Profil-skärmen.\n\n6. Datalagring\nBehålls tills kontot raderas. Vid radering tas all personlig data bort permanent.\n\n7. Tredjepartstjänster\n• Supabase (databas & autentisering)\n• OpenAI (AI-bearbetning)\n• RevenueCat (prenumerationer)\n\n8. Kontakt\naleks.bernack@hotmail.com",
+    "termsFull": "Användarvillkor\nSenast uppdaterade: 2026-05-13\n\n1. Godkännande\nGenom att använda Bio-Optimize AI godkänner du dessa villkor. Om du inte godkänner, använd inte appen.\n\n2. Beskrivning av tjänsten\nBio-Optimize AI är ett personligt verktyg för hälsodatavisualisering och utbildning. Det är inte en medicinsk produkt och ger inte medicinsk rådgivning, diagnos eller behandling.\n\n3. Användarens ansvar\nDu ansvarar för att data du anger är korrekt. Förlita dig inte på denna app som ersättning för professionell medicinsk rådgivning. Du måste vara minst 18 år för att använda appen.\n\n4. Prenumerationer\nPremiumfunktioner är tillgängliga via automatiskt förnyad prenumeration genom App Store eller Google Play, hanterbara via enhetens prenumerationsinställningar.\n\n5. Ansvarsbegränsning\nAleksander Bernacki ansvarar inte för hälsorelaterade beslut som fattas baserade på data eller insikter från appen.\n\n6. Tillämplig lag\nSvensk rätt reglerar dessa villkor, utan att påverka dina rättigheter som konsument enligt tillämplig EU-rätt.\n\n7. Kontakt\naleks.bernack@hotmail.com"
   },
   "categories": {
     "cardiovascular": "Kardiovaskulärt",

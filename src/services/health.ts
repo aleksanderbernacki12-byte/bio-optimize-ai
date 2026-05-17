@@ -322,7 +322,7 @@ export async function autoSyncTodayHealth(userId: string): Promise<void> {
       active_calories: snapshot.active_calories,
       recorded_at: new Date().toISOString(),
     });
-  } catch {
-    // Silent failure — auto-sync is best-effort
+  } catch (err) {
+    console.warn("[autoSyncTodayHealth]", err);
   }
 }

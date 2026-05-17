@@ -112,7 +112,7 @@ function computeDeltas(
 }
 
 export default function CompareScreen({ navigation }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [dateA, setDateA] = useState<string | null>(null);
   const [dateB, setDateB] = useState<string | null>(null);
   const [sex, setSex] = useState<"male" | "female" | "other" | undefined>(undefined);
@@ -223,7 +223,7 @@ export default function CompareScreen({ navigation }: Props) {
   const unchangedCount = deltas.filter((d) => d.delta === 0).length;
 
   function formatDate(iso: string): string {
-    return new Date(iso).toLocaleDateString("sv-SE", {
+    return new Date(iso).toLocaleDateString(i18n.language, {
       year: "numeric",
       month: "short",
       day: "numeric",

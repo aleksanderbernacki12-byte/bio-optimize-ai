@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import Svg, { Circle, Path } from "react-native-svg";
 import type { TabScreenProps } from "../../App";
 import { supabase } from "../services/supabase/client";
-import { BIOMARKER_LABELS } from "../constants";
+import { BIOMARKER_LABELS, DOC_TYPE_COLORS } from "../constants";
 import { useTranslation } from "react-i18next";
 import OfflineBanner from "../components/OfflineBanner";
 import { usePremium } from "../hooks/usePremium";
@@ -25,19 +25,6 @@ function getDocTypeLabels(t: (k: string) => string): Record<string, string> {
     other: t("documentTypes.other"),
   };
 }
-
-const DOC_TYPE_COLORS: Record<string, string> = {
-  blood_test: "#00E5C7",
-  hormone_panel: "#c084fc",
-  urine_analysis: "#fbbf24",
-  ekg: "#f87171",
-  sleep_report: "#818cf8",
-  dxa_scan: "#34d399",
-  microbiome: "#fb923c",
-  radiology: "#94a3b8",
-  journal: "#64748b",
-  other: "#00E5C7",
-};
 
 type Props = TabScreenProps<"Home">;
 
@@ -273,10 +260,6 @@ export default function HomeScreen({ navigation }: Props) {
     } else {
       navigation.navigate("Scanner");
     }
-  }
-
-  async function handleLogout() {
-    await supabase.auth.signOut();
   }
 
   const firstName = profile?.full_name?.split(" ")[0] ?? "";
@@ -783,7 +766,7 @@ export default function HomeScreen({ navigation }: Props) {
             className="text-bio-muted font-semibold uppercase"
             style={{ fontSize: 12, letterSpacing: 0.4 }}
           >
-            AI Coach
+            {t("home.aiCoach")}
           </Text>
           <TouchableOpacity onPress={() => navigation.navigate("Coaching")}>
             <Text className="text-bio-accent font-semibold" style={{ fontSize: 13 }}>
@@ -846,7 +829,7 @@ export default function HomeScreen({ navigation }: Props) {
             onPress={() => navigation.navigate("Coaching")}
           >
             <Text className="text-bio-accent font-semibold" style={{ fontSize: 14 }}>
-              AI Coaching
+              {t("home.aiCoaching")}
             </Text>
           </TouchableOpacity>
         </View>
@@ -884,11 +867,6 @@ export default function HomeScreen({ navigation }: Props) {
           <Text style={{ color: "#00E5C7", fontSize: 13, fontWeight: "600" }}>
             {t("organs.bodyMap")}
           </Text>
-        </TouchableOpacity>
-
-        {/* Logout */}
-        <TouchableOpacity className="items-center" onPress={handleLogout}>
-          <Text className="text-bio-faint" style={{ fontSize: 12 }}>{t("home.logout")}</Text>
         </TouchableOpacity>
 
       </ScrollView>

@@ -176,6 +176,8 @@
     "abnormalShort": "{{count}} abn.",
     "personalRecommendation": "Personal recommendation",
     "aiCoachTeaser": "Open AI Coach for insights about your values.",
+    "aiCoach": "AI Coach",
+    "aiCoaching": "AI Coaching",
     "logout": "Log out"
   },
   "dashboard": {
@@ -250,6 +252,8 @@
     "aiIdentifies": "AI identifies the type automatically",
     "gptvision": "GPT-4o Vision identifies and analyzes the document",
     "photoDenied": "Access to photo library was denied.",
+    "permissionDeniedMessage": "Allow access to your photo library in Settings to upload health documents.",
+    "openSettings": "Open Settings",
     "couldNotReadPdf": "Could not read the PDF file.",
     "analysisError": "Something went wrong during analysis.",
     "shareBloodTest": "Share blood test result",
@@ -366,6 +370,8 @@
     "activeCalories": "Active calories",
     "sleepScore": "Sleep quality",
     "noData": "No health data found for today.",
+    "permissionDeniedHint": "Enable access to Apple Health or Health Connect in Settings to sync your data automatically.",
+    "openSettings": "Open Settings",
     "couldNotReadApple": "Could not read from Apple Health.",
     "couldNotReadHealth": "Could not read from Health Connect.",
     "appleHealth": "Apple Health",
@@ -496,9 +502,9 @@
     "termsTitle": "Terms of Service",
     "termsShortLink": "Terms",
     "disclaimerShort": "Bio-Optimize AI is an educational tool for data visualization. It does not provide medical diagnoses or treatment recommendations. Always consult a qualified healthcare professional before making lifestyle changes.",
-    "disclaimerFull": "Bio-Optimize AI is designed as an educational tool for personal health data visualization and tracking. It does not constitute medical advice, diagnosis, or treatment. The information provided is for informational and educational purposes only.\n\nAlways consult a qualified and licensed healthcare professional before making any changes to your diet, exercise, medication, or other health-related decisions based on data or insights from this app.\n\n[Your Name/Company Name] expressly disclaims all liability for any health decisions made based on use of this application.",
-    "privacyFull": "Privacy Policy\nLast updated: 2026-05-13\n\nController: [Your Name/Company Name]\nContact: [your@email.com]\n\n1. Data We Collect\nName, date of birth, biological sex, height, weight, email address, and health data you upload (blood tests, activity metrics, health documents).\n\n2. How We Use Your Data\nSolely to provide personalized health visualizations and AI-generated insights. We do not sell your data.\n\n3. AI Processing\nOpenAI GPT-4o is used for document analysis and coaching. Health data sent to the AI is anonymized — no personally identifiable information (name, email, date of birth) is transmitted to OpenAI.\n\n4. Data Storage & Security\nAll data is stored in Supabase (EU region), encrypted at rest and in transit (TLS/AES-256).\n\n5. Your Rights (GDPR)\nAccess, rectification, erasure (Right to be Forgotten), and data portability. Delete all data permanently from the Profile screen.\n\n6. Data Retention\nRetained until account deletion. Upon deletion, all personal data is permanently removed.\n\n7. Third-Party Services\n• Supabase (database & auth)\n• OpenAI (AI processing)\n• RevenueCat (subscriptions)\n\n8. Contact\n[your@email.com]",
-    "termsFull": "Terms of Service\nLast updated: 2026-05-13\n\n1. Acceptance\nBy using Bio-Optimize AI you agree to these Terms. If you do not agree, do not use the app.\n\n2. Description of Service\nBio-Optimize AI is a personal health data visualization and educational tool. It is not a medical device and does not provide medical advice, diagnosis, or treatment.\n\n3. User Responsibilities\nYou are responsible for the accuracy of data you enter. Do not rely on this app as a substitute for professional medical advice. You must be at least 18 years old.\n\n4. Subscriptions\nPremium features are available via auto-renewing subscription through the App Store or Google Play, manageable from your device's subscription settings.\n\n5. Limitation of Liability\n[Your Name/Company Name] is not liable for any health decisions made based on data or insights from this app.\n\n6. Governing Law\nSwedish law governs these Terms, without prejudice to your rights as a consumer under applicable EU law.\n\n7. Contact\n[your@email.com]"
+    "disclaimerFull": "Bio-Optimize AI is designed as an educational tool for personal health data visualization and tracking. It does not constitute medical advice, diagnosis, or treatment. The information provided is for informational and educational purposes only.\n\nAlways consult a qualified and licensed healthcare professional before making any changes to your diet, exercise, medication, or other health-related decisions based on data or insights from this app.\n\nAleksander Bernacki expressly disclaims all liability for any health decisions made based on use of this application.",
+    "privacyFull": "Privacy Policy\nLast updated: 2026-05-13\n\nController: Aleksander Bernacki\nContact: aleks.bernack@hotmail.com\n\n1. Data We Collect\nName, date of birth, biological sex, height, weight, email address, and health data you upload (blood tests, activity metrics, health documents).\n\n2. How We Use Your Data\nSolely to provide personalized health visualizations and AI-generated insights. We do not sell your data.\n\n3. AI Processing\nOpenAI GPT-4o is used for document analysis and coaching. Health data sent to the AI is anonymized — no personally identifiable information (name, email, date of birth) is transmitted to OpenAI.\n\n4. Data Storage & Security\nAll data is stored in Supabase (EU region), encrypted at rest and in transit (TLS/AES-256).\n\n5. Your Rights (GDPR)\nAccess, rectification, erasure (Right to be Forgotten), and data portability. Delete all data permanently from the Profile screen.\n\n6. Data Retention\nRetained until account deletion. Upon deletion, all personal data is permanently removed.\n\n7. Third-Party Services\n• Supabase (database & auth)\n• OpenAI (AI processing)\n• RevenueCat (subscriptions)\n\n8. Contact\naleks.bernack@hotmail.com",
+    "termsFull": "Terms of Service\nLast updated: 2026-05-13\n\n1. Acceptance\nBy using Bio-Optimize AI you agree to these Terms. If you do not agree, do not use the app.\n\n2. Description of Service\nBio-Optimize AI is a personal health data visualization and educational tool. It is not a medical device and does not provide medical advice, diagnosis, or treatment.\n\n3. User Responsibilities\nYou are responsible for the accuracy of data you enter. Do not rely on this app as a substitute for professional medical advice. You must be at least 18 years old.\n\n4. Subscriptions\nPremium features are available via auto-renewing subscription through the App Store or Google Play, manageable from your device's subscription settings.\n\n5. Limitation of Liability\nAleksander Bernacki is not liable for any health decisions made based on data or insights from this app.\n\n6. Governing Law\nSwedish law governs these Terms, without prejudice to your rights as a consumer under applicable EU law.\n\n7. Contact\naleks.bernack@hotmail.com"
   },
   "categories": {
     "cardiovascular": "Cardiovascular",

@@ -5,6 +5,7 @@ import Svg, {
   Ellipse,
   Circle,
   Line,
+  Rect,
   Text as SvgText,
   G,
   Defs,
@@ -139,11 +140,12 @@ const ORGAN_RING: Record<OrganId, { cx: number; cy: number; rx: number; ry: numb
 function usePulse(status: OrganStatus) {
   const anim = useRef(new Animated.Value(0.88)).current;
   useEffect(() => {
-    if (status !== "critical") { anim.setValue(0.88); return; }
+    if (status !== "critical" && status !== "warning") { anim.setValue(0.88); return; }
+    const isCritical = status === "critical";
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(anim, { toValue: 0.15, duration: 700, useNativeDriver: true }),
-        Animated.timing(anim, { toValue: 0.88, duration: 700, useNativeDriver: true }),
+        Animated.timing(anim, { toValue: isCritical ? 0.15 : 0.55, duration: isCritical ? 700 : 1800, useNativeDriver: true }),
+        Animated.timing(anim, { toValue: 0.88,                      duration: isCritical ? 700 : 1800, useNativeDriver: true }),
       ])
     );
     loop.start();
@@ -169,20 +171,22 @@ function usePulseRing(status: OrganStatus) {
 }
 
 function useScanLine() {
-  const y = useRef(new Animated.Value(8)).current;
+  const y       = useRef(new Animated.Value(8)).current;
+  const opacity = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(y, { toValue: 262, duration: 4200, useNativeDriver: false }),
+        Animated.timing(y,       { toValue: 262, duration: 4200, useNativeDriver: false }),
         Animated.delay(600),
-        Animated.timing(y, { toValue: 8,   duration: 0,    useNativeDriver: false }),
-        Animated.delay(300),
+        Animated.timing(opacity, { toValue: 0,   duration: 300,  useNativeDriver: false }),
+        Animated.timing(y,       { toValue: 8,   duration: 0,    useNativeDriver: false }),
+        Animated.timing(opacity, { toValue: 1,   duration: 300,  useNativeDriver: false }),
       ])
     );
     loop.start();
     return () => loop.stop();
-  }, [y]);
-  return y;
+  }, [y, opacity]);
+  return { y, opacity };
 }
 
 // ─── OrganGroup ───────────────────────────────────────────────────────────────
@@ -228,7 +232,7 @@ type Props = {
 export default function BodyMap({ organStatus, onOrganPress, sex }: Props) {
   const { t } = useTranslation();
   const bodyPath = sex === "male" ? MALE_BODY_PATH : FEMALE_BODY_PATH;
-  const scanY = useScanLine();
+  const { y: scanY, opacity: scanOpacity } = useScanLine();
 
   function colorFor(id: OrganId) {
     return ORGAN_STATUS_COLORS[organStatus[id] ?? "noData"];
@@ -275,8 +279,8 @@ export default function BodyMap({ organStatus, onOrganPress, sex }: Props) {
       <Path d={PELVIS_PATH} stroke="#2a2b35" strokeWidth={0.5} fill="none" />
 
       {/* Scan line */}
-      <AnimatedLine x1={46} x2={154} y1={scanY} y2={scanY} stroke="#00E5C7" strokeWidth={0.5} strokeOpacity={0.45} />
-      <AnimatedLine x1={46} x2={154} y1={scanY} y2={scanY} stroke="#00E5C7" strokeWidth={3}   strokeOpacity={0.07} />
+      <AnimatedLine x1={46} x2={154} y1={scanY} y2={scanY} stroke="#00E5C7" strokeWidth={0.5} strokeOpacity={0.45} opacity={scanOpacity} />
+      <AnimatedLine x1={46} x2={154} y1={scanY} y2={scanY} stroke="#00E5C7" strokeWidth={3}   strokeOpacity={0.07} opacity={scanOpacity} />
 
       {/* ── BRAIN ── */}
       <OrganGroup id="brain" status={organStatus.brain} color={colorFor("brain")} onPress={() => onOrganPress("brain")}>
@@ -287,6 +291,7 @@ export default function BodyMap({ organStatus, onOrganPress, sex }: Props) {
 
       {/* ── THYROID ── */}
       <OrganGroup id="thyroid" status={organStatus.thyroid} color={colorFor("thyroid")} onPress={() => onOrganPress("thyroid")}>
+        <Rect x={78} y={68} width={44} height={24} fill="#000000" fillOpacity={0} />
         <Path d={THYROID_L_PATH} fill={`url(#grad-thyroid)`} fillOpacity={fillOpFor("thyroid")} />
         <Path d={THYROID_R_PATH} fill={`url(#grad-thyroid)`} fillOpacity={fillOpFor("thyroid")} />
         <Path d={THYROID_ISTHMUS} stroke={colorFor("thyroid")} strokeWidth={2} fill="none" strokeOpacity={fillOpFor("thyroid")} />
@@ -338,6 +343,7 @@ export default function BodyMap({ organStatus, onOrganPress, sex }: Props) {
       {/* ── ADRENALS ── */}
       {withSexOffset("adrenals",
         <OrganGroup id="adrenals" status={organStatus.adrenals} color={colorFor("adrenals")} onPress={() => onOrganPress("adrenals")}>
+          <Rect x={68} y={187} width={64} height={20} fill="#000000" fillOpacity={0} />
           <Path d={ADRENAL_L_PATH} fill={`url(#grad-adrenals)`} fillOpacity={fillOpFor("adrenals")} />
           <Path d={ADRENAL_R_PATH} fill={`url(#grad-adrenals)`} fillOpacity={fillOpFor("adrenals")} />
         </OrganGroup>

@@ -59,8 +59,8 @@ async function fetchActivityLogs(): Promise<ActivityLog[]> {
   return data ?? [];
 }
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("sv-SE", {
+function formatDate(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -83,7 +83,7 @@ function pearson(xs: number[], ys: number[]): number | null {
 // describeCorrelation is now called inside the component with t()
 
 export default function TrendScreen({ route, navigation }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { name, label, unit, referenceMin, referenceMax } = route.params;
 
   const [selectedMetric, setSelectedMetric] = useState<ActivityMetric>("hrv");
@@ -502,7 +502,7 @@ export default function TrendScreen({ route, navigation }: Props) {
                     >
                       <View>
                         <Text className="text-bio-text font-semibold" style={{ fontSize: 14 }}>
-                          {formatDate(p.date)}
+                          {formatDate(p.date, i18n.language)}
                         </Text>
                       </View>
                       <View className="flex-row items-center gap-3">

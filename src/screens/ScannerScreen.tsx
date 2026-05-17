@@ -6,6 +6,7 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
+  Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path, Circle } from "react-native-svg";
@@ -59,6 +60,7 @@ export default function ScannerScreen({ navigation }: Props) {
   const [selectedDocType, setSelectedDocType] = useState<HealthDocumentType | "auto">("auto");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [permissionDenied, setPermissionDenied] = useState(false);
 
   async function compressImage(uri: string): Promise<string> {
     const result = await ImageManipulator.manipulateAsync(
@@ -74,14 +76,16 @@ export default function ScannerScreen({ navigation }: Props) {
     setPdfName(null);
     setBase64(null);
     setError(null);
+    setPermissionDenied(false);
   }
 
   async function pickImage() {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
-      setError(t("scanner.photoDenied"));
+      setPermissionDenied(true);
       return;
     }
+    setPermissionDenied(false);
 
     const picked = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
@@ -287,8 +291,52 @@ export default function ScannerScreen({ navigation }: Props) {
             })}
           </View>
 
+          {/* Permission denied state */}
+          {permissionDenied && (
+            <View
+              style={{
+                borderWidth: 1,
+                borderColor: "rgba(245,158,11,0.3)",
+                borderRadius: 24,
+                paddingVertical: 36,
+                paddingHorizontal: 24,
+                alignItems: "center",
+                backgroundColor: "rgba(245,158,11,0.06)",
+                marginBottom: 20,
+                gap: 12,
+              }}
+            >
+              <Svg width={40} height={40} viewBox="0 0 24 24" fill="none">
+                <Path d="M12 2L2 19h20L12 2z" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                <Path d="M12 9v5M12 16.5v.5" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" />
+              </Svg>
+              <Text style={{ color: "#F59E0B", fontSize: 14, fontWeight: "600", textAlign: "center" }}>
+                {t("scanner.photoDenied")}
+              </Text>
+              <Text style={{ color: "#8a8b91", fontSize: 13, textAlign: "center", lineHeight: 19 }}>
+                {t("scanner.permissionDeniedMessage")}
+              </Text>
+              <TouchableOpacity
+                onPress={() => Linking.openSettings()}
+                style={{
+                  marginTop: 4,
+                  paddingHorizontal: 20,
+                  paddingVertical: 10,
+                  borderRadius: 999,
+                  backgroundColor: "rgba(245,158,11,0.15)",
+                  borderWidth: 1,
+                  borderColor: "rgba(245,158,11,0.4)",
+                }}
+              >
+                <Text style={{ color: "#F59E0B", fontSize: 14, fontWeight: "600" }}>
+                  {t("scanner.openSettings")}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          )}
+
           {/* Upload zone */}
-          {!hasFile && (
+          {!hasFile && !permissionDenied && (
             <TouchableOpacity
               onPress={handleUploadPress}
               style={{
@@ -405,7 +453,7 @@ export default function ScannerScreen({ navigation }: Props) {
           )}
 
           {/* Hint pill */}
-          {!hasFile && (
+          {!hasFile && !permissionDenied && (
             <View
               style={{
                 flexDirection: "row",

@@ -17,7 +17,7 @@ import { getPersonalizedRange } from "../services/referenceRanges";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../../App";
 import { supabase } from "../services/supabase/client";
-import { BIOMARKER_LABELS } from "../constants";
+import { BIOMARKER_LABELS, DOC_TYPE_COLORS } from "../constants";
 import { explainAbnormalBiomarkers, explainAbnormalMetrics } from "../services/openai/explain";
 import { triggerBackgroundCoaching } from "../services/openai/coaching";
 import { triggerCorrelationAnalysis } from "../services/openai/correlations";
@@ -34,18 +34,6 @@ import OfflineBanner from "../components/OfflineBanner";
 type Props = NativeStackScreenProps<RootStackParamList, "Results">;
 
 
-const DOCUMENT_TYPE_COLORS: Record<HealthDocumentType, string> = {
-  blood_test: "#00E5C7",
-  hormone_panel: "#c084fc",
-  urine_analysis: "#fbbf24",
-  ekg: "#f87171",
-  sleep_report: "#818cf8",
-  dxa_scan: "#34d399",
-  microbiome: "#fb923c",
-  radiology: "#94a3b8",
-  journal: "#64748b",
-  other: "#00E5C7",
-};
 
 function pickTopAbnormalMetric(
   metrics: ExtractedMetric[],
@@ -265,7 +253,7 @@ export default function ResultsScreen({ route, navigation }: Props) {
     scanResult.documentType === "blood_test" ||
     scanResult.documentType === "hormone_panel";
 
-  const typeColor = DOCUMENT_TYPE_COLORS[scanResult.documentType] ?? "#00E5C7";
+  const typeColor = DOC_TYPE_COLORS[scanResult.documentType] ?? "#00E5C7";
 
   const { data: profile } = useQuery({
     queryKey: ["user_profile"],
@@ -443,6 +431,8 @@ export default function ResultsScreen({ route, navigation }: Props) {
 
       await queryClient.invalidateQueries({ queryKey: ["health_documents"] });
       await queryClient.invalidateQueries({ queryKey: ["home_recent_docs"] });
+      await queryClient.invalidateQueries({ queryKey: ["home_latest_scan"] });
+      await queryClient.invalidateQueries({ queryKey: ["home_total_count"] });
 
       if (isBloodTestType && scanResult.biomarkers.length > 0) {
         const bioRows = scanResult.biomarkers.map((b) => ({

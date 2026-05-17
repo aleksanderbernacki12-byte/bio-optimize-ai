@@ -5,7 +5,7 @@ import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-quer
 import Svg, { Path } from "react-native-svg";
 import type { TabScreenProps } from "../../App";
 import { supabase } from "../services/supabase/client";
-import { BIOMARKER_LABELS } from "../constants";
+import { BIOMARKER_LABELS, DOC_TYPE_COLORS } from "../constants";
 import { useTranslation } from "react-i18next";
 import { getPersonalizedRange } from "../services/referenceRanges";
 import CatIcon from "../components/CatIcon";
@@ -40,18 +40,6 @@ type HealthDocRow = {
 const PAGE_SIZE = 60;
 type Period = "30" | "90" | "180" | "all";
 
-const DOC_TYPE_COLORS: Record<string, string> = {
-  blood_test: "#00E5C7",
-  hormone_panel: "#c084fc",
-  urine_analysis: "#fbbf24",
-  ekg: "#f87171",
-  sleep_report: "#818cf8",
-  dxa_scan: "#34d399",
-  microbiome: "#fb923c",
-  radiology: "#94a3b8",
-  journal: "#64748b",
-  other: "#00E5C7",
-};
 
 async function fetchBiomarkersPage(
   offset: number,
@@ -84,8 +72,8 @@ function groupByDate<T>(rows: T[], dateKey: keyof T): Record<string, T[]> {
   }, {});
 }
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("sv-SE", {
+function formatDate(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -97,7 +85,7 @@ function isInRange(value: number, min: number, max: number): boolean {
 }
 
 export default function DashboardScreen({ navigation, route }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const [activeView, setActiveView] = useState<DashView>("biomarkers");
   const [activeCategory, setActiveCategory] = useState<BiomarkerCategory | null>(
@@ -207,7 +195,7 @@ export default function DashboardScreen({ navigation, route }: Props) {
   async function handleDeleteScan(date: string) {
     Alert.alert(
       t("dashboard.deleteReading"),
-      t("dashboard.deleteReadingMessage", { date: formatDate(date) }),
+      t("dashboard.deleteReadingMessage", { date: formatDate(date, i18n.language) }),
       [
         { text: t("common.cancel"), style: "cancel" },
         {
@@ -525,7 +513,7 @@ export default function DashboardScreen({ navigation, route }: Props) {
                   <View className="flex-row justify-between items-center mb-3">
                     <View>
                       <Text className="text-bio-text font-bold" style={{ fontSize: 14 }}>
-                        {formatDate(date)}
+                        {formatDate(date, i18n.language)}
                       </Text>
                       <Text className="text-bio-muted" style={{ fontSize: 11, marginTop: 1 }}>
                         {rows.length} {t("dashboard.markers")}
@@ -718,7 +706,7 @@ export default function DashboardScreen({ navigation, route }: Props) {
                   {/* Date header */}
                   <View style={{ marginBottom: 10 }}>
                     <Text className="text-bio-text font-bold" style={{ fontSize: 14 }}>
-                      {formatDate(date)}
+                      {formatDate(date, i18n.language)}
                     </Text>
                     <Text className="text-bio-muted" style={{ fontSize: 11, marginTop: 1 }}>
                       {docs.length} {t("dashboard.title").toLowerCase()}

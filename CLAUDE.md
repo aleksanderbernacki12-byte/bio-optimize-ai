@@ -27,6 +27,13 @@ Inga testfiler. `tsc --noEmit` är primär verifieringsmetod.
 - Jobba i små avgränsade steg — en sak i taget
 - Om du är osäker på om något påverkar befintlig funktionalitet, fråga först
 
+## Context7
+Context7 MCP är installerat och aktivt. Använd det automatiskt — utan att fråga —
+när du jobbar med externa bibliotek, API:er eller konfiguration där dokumentationen
+kan ha förändrats: Expo, EAS, React Query, Supabase, RevenueCat, react-native-purchases,
+react-native-health, NativeWind. Hämta alltid aktuell dokumentation via Context7
+innan du skriver kod som beror på ett specifikt biblioteks API eller konfigurationsformat.
+
 ---
 
 ## Stack
