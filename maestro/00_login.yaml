@@ -1,4 +1,4 @@
-appId: com.biooptimize.dev
+appId: com.aleksanderbernacki.biooptimize
 ---
 # Verifierar att inloggning fungerar och att man hamnar på Home-skärmen
 - launchApp:

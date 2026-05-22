@@ -15,8 +15,8 @@ import Svg, { Path, Circle } from "react-native-svg";
 import { supabase } from "../services/supabase/client";
 import { useTranslation } from "react-i18next";
 
-const PRIVACY_POLICY_URL = "https://bio-optimize.ai/privacy";
-const TERMS_URL = "https://bio-optimize.ai/terms";
+const PRIVACY_POLICY_URL = "https://biooptimizerai.carrd.co";
+const TERMS_URL = "https://biooptimizerai.carrd.co";
 
 function Logomark() {
   return (

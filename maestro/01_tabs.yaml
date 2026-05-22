@@ -1,4 +1,4 @@
-appId: com.biooptimize.dev
+appId: com.aleksanderbernacki.biooptimize
 ---
 # Verifierar att alla fyra tab-knappar navigerar rätt
 - launchApp

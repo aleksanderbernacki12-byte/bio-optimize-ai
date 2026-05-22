@@ -3,11 +3,12 @@ import { supabase } from "./supabase/client";
 
 // ─── TODO: Fill in before App Store / Play Store submission ──────────────────
 // Get these from revenueCat.com → Project → API Keys
-export const RC_API_KEY_IOS = "REPLACE_WITH_REVENUECAT_IOS_PUBLIC_API_KEY";
+export const RC_API_KEY_IOS = "appl_LchmVQUsfxXKycSfyNbtNVmKvuw";
 export const RC_API_KEY_ANDROID = "REPLACE_WITH_REVENUECAT_ANDROID_PUBLIC_API_KEY";
 
 // Must match the entitlement identifier in your RevenueCat dashboard
 const ENTITLEMENT_ID = "premium";
+
 // ─────────────────────────────────────────────────────────────────────────────
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

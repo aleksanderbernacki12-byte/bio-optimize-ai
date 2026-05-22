@@ -28,61 +28,58 @@ const AnimatedLine   = Animated.createAnimatedComponent(Line);
 // ─── Body silhouettes ────────────────────────────────────────────────────────
 
 const MALE_BODY_PATH =
-  "M100 8 C88 8 80 16 78 24 C76 30 76 36 78 42 C70 44 62 50 58 58 C52 68 48 80 46 94 C44 106 44 116 46 124 C48 132 52 138 54 148 C56 158 56 170 54 182 C52 194 50 206 52 218 C54 226 58 232 60 238 L62 256 C62 260 64 262 68 262 C70 262 72 260 72 258 L74 244 C76 236 78 228 80 224 C82 220 86 218 90 218 C92 218 94 218 96 220 L100 228 L104 220 C106 218 108 218 110 218 C114 218 118 220 120 224 C122 228 124 236 126 244 L128 258 C128 260 130 262 132 262 C136 262 138 260 138 256 L140 238 C142 232 146 226 148 218 C150 206 148 194 146 182 C144 170 144 158 146 148 C148 138 152 132 154 124 C156 116 156 106 154 94 C152 80 148 68 142 58 C138 50 130 44 122 42 C124 36 124 30 122 24 C120 16 112 8 100 8 Z";
+  "M85 8 C95 8 102 16 102 26 C102 36 95 46 87 47 C89 49 92 53 92 57 C100 60 120 63 128 67 C129 78 129 100 128 118 C127 132 120 138 112 144 C109 149 108 152 107 160 C107 180 107 220 107 255 C107 263 110 268 112 272 L90 272 C89 268 88 258 88 244 C88 220 88 186 88 163 C87 156 86 152 85 150 C84 152 83 156 82 163 C82 186 82 220 82 244 C82 258 81 268 80 272 L58 272 C60 268 63 263 63 255 C63 220 63 180 63 160 C62 152 61 149 58 144 C50 138 43 132 42 118 C41 100 41 78 42 67 C50 63 70 60 78 57 C78 53 81 49 83 47 C75 46 68 36 68 26 C68 16 75 8 85 8 Z";
 
 const FEMALE_BODY_PATH =
-  "M100 8 C89 8 81 16 79 24 C77 30 77 36 79 42 C72 44 64 50 60 58 C55 67 51 79 49 92 C47 103 47 113 49 121 C51 129 55 135 55 143 C55 151 53 161 51 173 C50 181 50 189 52 197 C55 207 62 215 68 222 C72 227 76 234 78 242 L80 256 C80 260 82 262 86 262 C88 262 90 260 90 258 L91 246 C92 240 94 234 96 230 C98 226 100 224 100 224 C100 224 102 226 104 230 C106 234 108 240 109 246 L110 258 C110 260 112 262 114 262 C118 262 120 260 120 256 L122 242 C124 234 128 227 132 222 C138 215 145 207 148 197 C150 189 150 181 149 173 C147 161 145 151 145 143 C145 135 149 129 151 121 C153 113 153 103 151 92 C149 79 145 67 140 58 C136 50 128 44 121 42 C123 36 123 30 121 24 C119 16 111 8 100 8 Z";
+  "M85 8 C95 8 102 16 102 26 C102 36 95 46 87 47 C89 49 91 53 91 57 C98 60 113 63 120 67 C121 78 121 100 120 118 C119 130 110 138 108 142 C112 148 120 154 122 160 C120 165 112 168 110 175 C110 195 110 225 110 255 C110 263 112 268 114 272 L90 272 C89 268 88 258 88 244 C88 220 88 186 88 163 C87 156 86 152 85 150 C84 152 83 156 82 163 C82 186 82 220 82 244 C82 258 81 268 80 272 L56 272 C58 268 60 263 60 255 C60 225 60 195 60 175 C58 168 50 165 48 160 C50 154 58 148 62 142 C60 138 51 130 50 118 C49 100 49 78 50 67 C57 63 72 60 79 57 C79 53 81 49 83 47 C75 46 68 36 68 26 C68 16 75 8 85 8 Z";
 
-const SPINE_PATH  = "M100 68 L100 210";
-const RIBS_PATH   = "M100 88 C92 88 84 90 78 96 M100 88 C108 88 116 90 122 96 M100 100 C91 100 82 102 76 108 M100 100 C109 100 118 102 124 108 M100 112 C91 112 82 114 76 120 M100 112 C109 112 118 114 124 120 M100 124 C92 124 84 126 80 132 M100 124 C108 124 116 126 120 132";
-const PELVIS_PATH = "M78 196 C74 200 72 206 74 212 C76 218 82 220 88 220 C92 220 96 218 100 218 C104 218 108 220 112 220 C118 220 124 218 126 212 C128 206 126 200 122 196";
+const SPINE_PATH = "M100 68 L100 210";
+const RIBS_PATH  = "M100 88 C92 88 84 90 78 96 M100 88 C108 88 116 90 122 96 M100 100 C91 100 82 102 76 108 M100 100 C109 100 118 102 124 108 M100 112 C91 112 82 114 76 120 M100 112 C109 112 118 114 124 120 M100 124 C92 124 84 126 80 132 M100 124 C108 124 116 126 120 132";
 
 // ─── Anatomical organ paths ──────────────────────────────────────────────────
 
-// Brain silhouette — two hemispheres with interhemispheric groove
+// Brain silhouette — two hemispheres with interhemispheric groove, centered cx=85 cy=30
 const BRAIN_PATH =
-  "M100 19 C106 18 114 19 119 23 C124 27 126 33 124 39 C122 44 118 48 113 51 C109 53 105 55 102 56 C101 57 100 58 99 57 C95 55 91 53 87 51 C82 48 77 44 76 39 C74 33 76 27 81 23 C86 19 94 18 100 19 Z";
+  "M85 23 C82 22 77 24 76 29 C75 33 78 37 85 37 C92 37 95 33 94 29 C93 24 88 22 85 23 Z";
 
 // Brain sulci — gyri fold lines drawn over the gradient fill
 const BRAIN_SULCI =
-  "M88 25 C86 29 86 34 87 39 M100 19 C100 25 100 32 100 38 M112 25 C114 29 114 34 113 39 M83 37 C85 41 88 44 90 46 M117 37 C115 41 112 44 110 46";
+  "M85 23 L85 37 M80 25 C79 29 79 32 80 35 M90 25 C91 29 91 32 90 35";
 
-// Heart — anatomical with aortic arch
+// Heart — anatomical with aortic arch, 70% size, cx=82 cy=103
 const HEART_PATH =
-  "M83 121 C83 116 86 113 89 113 C91 113 93 114 94 116 C95 114 97 113 99 113 C102 113 105 116 105 121 C105 128 94 137 94 137 C94 137 83 128 83 121 Z";
+  "M74 100 C74 97 76 95 79 95 C80 95 81 95 82 97 C83 95 84 95 86 95 C88 95 90 97 90 100 C90 105 82 111 82 111 C82 111 74 105 74 100 Z";
 const AORTA_PATH =
-  "M92 113 C91 110 92 107 94 106 C96 105 98 106 100 108 C102 106 104 106 106 108";
+  "M81 95 C80 93 81 90 82 90 C83 89 85 90 86 91 C87 90 89 90 90 91";
 
-// Left lung — realistic silhouette with cardiac notch on medial side
+// Left lung — realistic silhouette with cardiac notch, 70% size, cx=78 cy=128
 const LEFT_LUNG_PATH =
-  "M76 119 C73 121 71 126 71 132 C71 139 73 145 77 148 C80 151 84 151 87 148 C91 144 93 138 92 131 C92 128 90 126 88 127 C90 124 91 121 89 119 C86 117 81 117 78 118 C77 118 76 119 76 119 Z";
+  "M74 118 C72 119 70 122 70 127 C70 132 72 136 75 138 C77 140 79 140 82 138 C84 135 86 131 85 126 C85 124 84 122 82 123 C84 121 84 119 82 118 C81 116 77 116 75 117 C75 117 74 118 74 118 Z";
 
 // Right lung — mirror of left
 const RIGHT_LUNG_PATH =
   "M124 119 C127 121 129 126 129 132 C129 139 127 145 123 148 C120 151 116 151 113 148 C109 144 107 138 108 131 C108 128 110 126 112 127 C110 124 109 121 111 119 C114 117 119 117 122 118 C123 118 124 119 124 119 Z";
 
-// Thyroid — two elongated lobes
+// Thyroid — two tiny lobes at halsbasen (cy=52), 40% reduction from previous size
 const THYROID_L_PATH =
-  "M84 79 C83 75 86 72 91 72 C96 72 99 75 99 79 C99 84 96 87 91 87 C86 87 83 84 84 79 Z";
+  "M80 52 C80 50 81 49 82 49 C83 49 84 50 84 52 C84 54 83 55 82 55 C81 55 80 54 80 52 Z";
 const THYROID_R_PATH =
-  "M101 79 C101 75 104 72 109 72 C114 72 117 75 116 79 C116 84 113 87 109 87 C104 87 101 84 101 79 Z";
-const THYROID_ISTHMUS = "M99 81 C99 83 101 83 101 81";
+  "M86 52 C86 50 87 49 88 49 C89 49 90 50 90 52 C90 54 89 55 88 55 C87 55 86 54 86 52 Z";
+const THYROID_ISTHMUS = "M84 53 C85 55 85 55 86 53";
 
-// Liver — right-dominant wedge with convex superior and concave inferior surface
+// Liver — right-dominant wedge, cx=95 cy=117, ~60% of original size
 const LIVER_PATH =
-  "M104 159 C107 156 117 156 124 159 C130 162 134 167 133 172 C132 178 128 182 122 183 C115 185 108 184 104 180 C100 177 99 172 101 166 C102 162 103 160 104 159 Z";
+  "M86 110 C89 108 97 108 102 110 C106 111 107 114 107 117 C107 121 105 124 102 125 C98 127 90 126 86 124 C84 121 85 116 86 110 Z";
 
-// Adrenals — small triangular glands sitting above kidneys
-const ADRENAL_L_PATH = "M80 192 L87 200 C84 203 76 203 73 200 Z";
-const ADRENAL_R_PATH = "M120 192 L127 200 C124 203 116 203 113 200 Z";
+// Adrenals — small oval glands sitting atop kidneys (rendered as Ellipse in JSX)
 
-// Kidneys — bean-shaped with hilum (medial notch facing spine at x=100)
-// Left kidney: outer curve left, hilum notch on right side
+// Kidneys — bean-shaped, ~60% of original size, cy=150
+// Left kidney shifted +6px right for better symmetry inside the body
 const KIDNEY_L_PATH =
-  "M65 202 C62 207 62 214 64 220 C66 227 70 232 75 234 C80 236 85 234 88 229 C90 225 90 219 88 215 C86 211 83 211 84 213 C86 211 88 207 86 202 C82 197 76 197 70 199 C67 200 65 202 65 202 Z";
-// Right kidney: mirror — outer curve right, hilum notch on left side
+  "M71 140 C67 144 67 150 69 155 C71 160 76 162 80 161 C84 160 86 156 85 151 C86 147 84 143 81 141 C79 139 74 138 71 140 Z";
+// Right kidney: mirror — outer curve right, hilum notch on left side facing spine
 const KIDNEY_R_PATH =
-  "M135 202 C138 207 138 214 136 220 C134 227 130 232 125 234 C120 236 115 234 112 229 C110 225 110 219 112 215 C114 211 117 211 116 213 C114 211 112 207 114 202 C118 197 124 197 130 199 C133 200 135 202 135 202 Z";
+  "M103 140 C107 144 107 150 105 155 C103 160 98 162 94 161 C90 160 88 156 89 151 C88 147 90 143 93 141 C95 139 100 138 103 140 Z";
 
 // ─── Sex-specific organ offsets ──────────────────────────────────────────────
 
@@ -113,26 +110,26 @@ const LABEL_CONFIG: Record<
   OrganId,
   { lx: number; ly: number; ox: number; oy: number; side: "L" | "R" }
 > = {
-  brain:    { lx: 18,  ly: 32,  ox: 74,  oy: 38,  side: "L" },
-  thyroid:  { lx: 18,  ly: 78,  ox: 83,  oy: 82,  side: "L" },
-  heart:    { lx: 18,  ly: 118, ox: 76,  oy: 122, side: "L" },
-  blood:    { lx: 18,  ly: 138, ox: 72,  oy: 134, side: "L" },
-  immune:   { lx: 152, ly: 116, ox: 137, oy: 118, side: "R" },
-  liver:    { lx: 152, ly: 165, ox: 126, oy: 170, side: "R" },
-  adrenals: { lx: 152, ly: 196, ox: 127, oy: 200, side: "R" },
-  kidneys:  { lx: 152, ly: 216, ox: 135, oy: 216, side: "R" },
+  brain:    { lx: 18,  ly: 30,  ox: 76,  oy: 30,  side: "L" },
+  thyroid:  { lx: 18,  ly: 52,  ox: 80,  oy: 52,  side: "L" },
+  heart:    { lx: 18,  ly: 103, ox: 74,  oy: 100, side: "L" },
+  blood:    { lx: 18,  ly: 128, ox: 70,  oy: 128, side: "L" },
+  immune:   { lx: 152, ly: 112, ox: 100, oy: 112, side: "R" },
+  liver:    { lx: 152, ly: 117, ox: 107, oy: 117, side: "R" },
+  adrenals: { lx: 152, ly: 142, ox: 103, oy: 142, side: "R" },
+  kidneys:  { lx: 152, ly: 150, ox: 103, oy: 150, side: "R" },
 };
 
 // Bounding ellipse for each organ — used for the pulsing glow ring
 const ORGAN_RING: Record<OrganId, { cx: number; cy: number; rx: number; ry: number }> = {
-  brain:    { cx: 100, cy: 38,  rx: 28, ry: 22 },
-  thyroid:  { cx: 100, cy: 80,  rx: 22, ry: 10 },
-  heart:    { cx: 94,  cy: 125, rx: 14, ry: 13 },
-  blood:    { cx: 82,  cy: 133, rx: 13, ry: 17 },
-  immune:   { cx: 100, cy: 136, rx: 38, ry: 21 },
-  liver:    { cx: 116, cy: 171, rx: 18, ry: 14 },
-  adrenals: { cx: 100, cy: 198, rx: 28, ry: 9  },
-  kidneys:  { cx: 100, cy: 216, rx: 38, ry: 22 },
+  brain:    { cx: 85,  cy: 30,  rx: 9,  ry: 7  },
+  thyroid:  { cx: 85,  cy: 52,  rx: 5,  ry: 3  },
+  heart:    { cx: 82,  cy: 103, rx: 9,  ry: 8  },
+  blood:    { cx: 78,  cy: 128, rx: 8,  ry: 12 },
+  immune:   { cx: 88,  cy: 112, rx: 16, ry: 10 },
+  liver:    { cx: 95,  cy: 117, rx: 12, ry: 10 },
+  adrenals: { cx: 87,  cy: 142, rx: 16, ry: 5  },
+  kidneys:  { cx: 87,  cy: 150, rx: 20, ry: 12 },
 };
 
 // ─── Animations ──────────────────────────────────────────────────────────────
@@ -171,15 +168,15 @@ function usePulseRing(status: OrganStatus) {
 }
 
 function useScanLine() {
-  const y       = useRef(new Animated.Value(8)).current;
+  const y       = useRef(new Animated.Value(15)).current;
   const opacity = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(y,       { toValue: 262, duration: 4200, useNativeDriver: false }),
+        Animated.timing(y,       { toValue: 268, duration: 4200, useNativeDriver: false }),
         Animated.delay(600),
         Animated.timing(opacity, { toValue: 0,   duration: 300,  useNativeDriver: false }),
-        Animated.timing(y,       { toValue: 8,   duration: 0,    useNativeDriver: false }),
+        Animated.timing(y,       { toValue: 15,  duration: 0,    useNativeDriver: false }),
         Animated.timing(opacity, { toValue: 1,   duration: 300,  useNativeDriver: false }),
       ])
     );
@@ -274,9 +271,8 @@ export default function BodyMap({ organStatus, onOrganPress, sex }: Props) {
       <Path d={bodyPath} fill="#16171f" stroke="none" />
 
       {/* Skeleton hints */}
-      <Path d={SPINE_PATH}  stroke="#2a2b35" strokeWidth={0.5} fill="none" strokeDasharray="2,3" />
-      <Path d={RIBS_PATH}   stroke="#2a2b35" strokeWidth={0.5} fill="none" />
-      <Path d={PELVIS_PATH} stroke="#2a2b35" strokeWidth={0.5} fill="none" />
+      <Path d={SPINE_PATH} stroke="#2a2b35" strokeWidth={0.5} fill="none" strokeDasharray="2,3" />
+      <Path d={RIBS_PATH}  stroke="#2a2b35" strokeWidth={0.5} fill="none" />
 
       {/* Scan line */}
       <AnimatedLine x1={46} x2={154} y1={scanY} y2={scanY} stroke="#00E5C7" strokeWidth={0.5} strokeOpacity={0.45} opacity={scanOpacity} />
@@ -291,7 +287,7 @@ export default function BodyMap({ organStatus, onOrganPress, sex }: Props) {
 
       {/* ── THYROID ── */}
       <OrganGroup id="thyroid" status={organStatus.thyroid} color={colorFor("thyroid")} onPress={() => onOrganPress("thyroid")}>
-        <Rect x={78} y={68} width={44} height={24} fill="#000000" fillOpacity={0} />
+        <Rect x={78} y={47} width={14} height={10} fill="#000000" fillOpacity={0} />
         <Path d={THYROID_L_PATH} fill={`url(#grad-thyroid)`} fillOpacity={fillOpFor("thyroid")} />
         <Path d={THYROID_R_PATH} fill={`url(#grad-thyroid)`} fillOpacity={fillOpFor("thyroid")} />
         <Path d={THYROID_ISTHMUS} stroke={colorFor("thyroid")} strokeWidth={2} fill="none" strokeOpacity={fillOpFor("thyroid")} />
@@ -324,28 +320,28 @@ export default function BodyMap({ organStatus, onOrganPress, sex }: Props) {
       {/* ── IMMUNE — lymph nodes with vessel lines ── */}
       <OrganGroup id="immune" status={organStatus.immune} color={colorFor("immune")} onPress={() => onOrganPress("immune")}>
         {/* Lymphatic vessel lines between nodes */}
-        <Line x1={68} y1={118} x2={65} y2={155} stroke={colorFor("immune")} strokeWidth={0.5} strokeOpacity={0.25} strokeDasharray="2,2" />
-        <Line x1={132} y1={118} x2={135} y2={155} stroke={colorFor("immune")} strokeWidth={0.5} strokeOpacity={0.25} strokeDasharray="2,2" />
+        <Line x1={78} y1={107} x2={76} y2={117} stroke={colorFor("immune")} strokeWidth={0.5} strokeOpacity={0.25} strokeDasharray="2,2" />
+        <Line x1={98} y1={107} x2={100} y2={117} stroke={colorFor("immune")} strokeWidth={0.5} strokeOpacity={0.25} strokeDasharray="2,2" />
         {/* Nodes */}
-        <Circle cx={68}  cy={118} r={5} fill={`url(#grad-immune)`} fillOpacity={fillOpFor("immune")} />
-        <Circle cx={132} cy={118} r={5} fill={`url(#grad-immune)`} fillOpacity={fillOpFor("immune")} />
-        <Circle cx={65}  cy={155} r={5} fill={`url(#grad-immune)`} fillOpacity={fillOpFor("immune")} />
-        <Circle cx={135} cy={155} r={5} fill={`url(#grad-immune)`} fillOpacity={fillOpFor("immune")} />
+        <Circle cx={78}  cy={107} r={3.5} fill={`url(#grad-immune)`} fillOpacity={fillOpFor("immune")} />
+        <Circle cx={98}  cy={107} r={3.5} fill={`url(#grad-immune)`} fillOpacity={fillOpFor("immune")} />
+        <Circle cx={76}  cy={117} r={3.5} fill={`url(#grad-immune)`} fillOpacity={fillOpFor("immune")} />
+        <Circle cx={100} cy={117} r={3.5} fill={`url(#grad-immune)`} fillOpacity={fillOpFor("immune")} />
       </OrganGroup>
 
       {/* ── LIVER ── */}
       <OrganGroup id="liver" status={organStatus.liver} color={colorFor("liver")} onPress={() => onOrganPress("liver")}>
         <Path d={LIVER_PATH} fill={`url(#grad-liver)`} fillOpacity={fillOpFor("liver")} />
         {/* Gallbladder hint */}
-        <Ellipse cx={117} cy={185} rx={3.5} ry={2} fill={colorFor("liver")} fillOpacity={fillOpFor("liver") * 0.4} />
+        <Ellipse cx={102} cy={126} rx={2.5} ry={1.5} fill={colorFor("liver")} fillOpacity={fillOpFor("liver") * 0.4} />
       </OrganGroup>
 
       {/* ── ADRENALS ── */}
       {withSexOffset("adrenals",
         <OrganGroup id="adrenals" status={organStatus.adrenals} color={colorFor("adrenals")} onPress={() => onOrganPress("adrenals")}>
-          <Rect x={68} y={187} width={64} height={20} fill="#000000" fillOpacity={0} />
-          <Path d={ADRENAL_L_PATH} fill={`url(#grad-adrenals)`} fillOpacity={fillOpFor("adrenals")} />
-          <Path d={ADRENAL_R_PATH} fill={`url(#grad-adrenals)`} fillOpacity={fillOpFor("adrenals")} />
+          <Rect x={63} y={137} width={46} height={10} fill="#000000" fillOpacity={0} />
+          <Ellipse cx={76} cy={142} rx={5} ry={3} fill={`url(#grad-adrenals)`} fillOpacity={fillOpFor("adrenals")} />
+          <Ellipse cx={98} cy={142} rx={5} ry={3} fill={`url(#grad-adrenals)`} fillOpacity={fillOpFor("adrenals")} />
         </OrganGroup>
       )}
 

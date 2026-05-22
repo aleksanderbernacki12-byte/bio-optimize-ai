@@ -1,4 +1,4 @@
-appId: com.biooptimize.dev
+appId: com.aleksanderbernacki.biooptimize
 ---
 # Verifierar juridiksektion i Profil och att LegalScreen öppnas korrekt
 - launchApp

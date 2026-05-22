@@ -1,4 +1,4 @@
-appId: com.biooptimize.dev
+appId: com.aleksanderbernacki.biooptimize
 ---
 # Verifierar att BioAge-skärmen öppnas och att bakknapp fungerar
 - launchApp

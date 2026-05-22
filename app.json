@@ -14,13 +14,13 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.biooptimize.dev",
+      "bundleIdentifier": "com.aleksanderbernacki.biooptimize",
       "infoPlist": {
         "NSCameraUsageDescription": "Bio-Optimize uses your camera to scan blood tests and health documents."
       }
     },
     "android": {
-      "package": "com.biooptimize.dev",
+      "package": "com.aleksanderbernacki.biooptimize",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
