@@ -31,6 +31,7 @@ import BioAgeScreen from "./src/screens/BioAgeScreen";
 import BodyMapScreen from "./src/screens/BodyMapScreen";
 import ErrorBoundary from "./src/components/ErrorBoundary";
 import LegalScreen from "./src/screens/LegalScreen";
+import BodyMapTestScreen from "./src/screens/BodyMapTestScreen";
 import MaintenanceScreen from "./src/screens/MaintenanceScreen";
 import { useMaintenanceMode } from "./src/hooks/useMaintenanceMode";
 import type { HealthDocumentScanResult, HealthDocumentType } from "./src/types";
@@ -67,6 +68,7 @@ export type RootStackParamList = {
   Compare: undefined;
   BioAge: undefined;
   BodyMap: undefined;
+  BodyMapTest: undefined;
   Legal: { type: "privacy" | "terms" | "disclaimer" };
 };
 
@@ -160,6 +162,7 @@ function AppInner() {
             <Stack.Screen name="BioAge" component={BioAgeScreen} />
             <Stack.Screen name="BodyMap" component={BodyMapScreen} />
             <Stack.Screen name="Legal" component={LegalScreen} />
+            <Stack.Screen name="BodyMapTest" component={BodyMapTestScreen} />
           </Stack.Navigator>
         </NavigationContainer>
       ) : (

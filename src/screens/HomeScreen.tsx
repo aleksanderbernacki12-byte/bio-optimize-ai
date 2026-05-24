@@ -870,6 +870,15 @@ export default function HomeScreen({ navigation }: Props) {
         </TouchableOpacity>
 
       </ScrollView>
+
+      {/* TODO: remove — temp debug button */}
+      <TouchableOpacity
+        onPress={() => navigation.navigate("BodyMapTest")}
+        style={{ margin: 16, padding: 12, backgroundColor: "#333", borderRadius: 8, alignItems: "center" }}
+      >
+        <Text style={{ color: "#00E5C7", fontWeight: "600" }}>Test Body Map</Text>
+      </TouchableOpacity>
+
     </SafeAreaView>
   );
 }
