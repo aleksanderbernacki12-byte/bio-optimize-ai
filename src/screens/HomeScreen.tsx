@@ -855,29 +855,7 @@ export default function HomeScreen({ navigation }: Props) {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity
-          className="rounded-[18px] py-3.5 items-center mb-6"
-          style={{
-            backgroundColor: "rgba(0,229,199,0.07)",
-            borderWidth: 0.5,
-            borderColor: "rgba(0,229,199,0.3)",
-          }}
-          onPress={() => navigation.navigate("BodyMap")}
-        >
-          <Text style={{ color: "#00E5C7", fontSize: 13, fontWeight: "600" }}>
-            {t("organs.bodyMap")}
-          </Text>
-        </TouchableOpacity>
-
       </ScrollView>
-
-      {/* TODO: remove — temp debug button */}
-      <TouchableOpacity
-        onPress={() => navigation.navigate("BodyMapTest")}
-        style={{ margin: 16, padding: 12, backgroundColor: "#333", borderRadius: 8, alignItems: "center" }}
-      >
-        <Text style={{ color: "#00E5C7", fontWeight: "600" }}>Test Body Map</Text>
-      </TouchableOpacity>
 
     </SafeAreaView>
   );

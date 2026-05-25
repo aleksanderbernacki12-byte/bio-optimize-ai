@@ -66,7 +66,6 @@ RootStack
 ├── Compare       (CompareScreen)   ← jämför biomarkörer mellan perioder
 ├── Upgrade       (UpgradeScreen)   ← premium-köp (RevenueCat IAP)
 ├── BioAge        (BioAgeScreen)    ← biologisk ålder
-├── BodyMap       (BodyMapScreen)   ← interaktiv SVG-kroppskarta
 └── Legal         (LegalScreen)     ← privacy policy, terms, disclaimer
 ```
 
@@ -77,7 +76,7 @@ RootStack
 - `Dashboard`: `{ initialCategory?: BiomarkerCategory } | undefined`
 - `Legal`: `{ type: "privacy" | "terms" | "disclaimer" }`
 
-**Ingångspunkter:** CompareScreen nås från HomeScreen + DashboardScreen. BodyMapScreen nås från HomeScreen.
+**Ingångspunkter:** CompareScreen nås från HomeScreen + DashboardScreen.
 
 ---
 

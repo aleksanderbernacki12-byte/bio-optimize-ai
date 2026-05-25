@@ -17,7 +17,6 @@ Locale-filer: `src/i18n/locales/en.json` (auktoritativ) + `sv.json`.
 | `coaching` | CoachingScreen, priorityHigh/Medium/Low, kategorinamn |
 | `categories` | Biomarkör-kategorier |
 | `bioAge` | BioAgeScreen |
-| `organs` | BodyMap-organ och statusar |
 | `activity` | ActivityScreen |
 | `compare` | CompareScreen |
 | `upgrade` | UpgradeScreen |
@@ -25,8 +24,6 @@ Locale-filer: `src/i18n/locales/en.json` (auktoritativ) + `sv.json`.
 | `results` | ResultsScreen |
 | `scanner` | ScannerScreen |
 | `trend` | TrendScreen |
-
-**i18n-nycklar för organs:** `heart`, `liver`, `kidneys`, `thyroid`, `adrenals`, `blood`, `immune`, `brain`, `bodyMap`, `statusNormal`, `statusWarning`, `statusCritical`, `statusNoData`, `tapToExplore`.
 
 ---
 
@@ -38,7 +35,6 @@ Alla tester använder `appId: com.biooptimize.dev`. Svenska UI-strängar i asser
 |---|---|
 | `00_login.yaml` | Inloggning → assertVisible "Biologisk ålder" |
 | `01_tabs.yaml` | Navigering mellan flikar |
-| `02_body_map.yaml` | BodyMap-flöde |
 | `03_scanner.yaml` | Scanner-flöde |
 | `04_bio_age.yaml` | Bio-ålder-skärmen |
 | `05_profile_legal.yaml` | Juridik-sektion i profilen |

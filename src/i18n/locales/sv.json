@@ -226,6 +226,7 @@
     "connectData": "Koppla ihop blodprov med sömn, HRV och aktivitetsdata för djupare insikter.",
     "followTrends": "Följ hur dina biomarkörer rör sig över tid med interaktiva grafer.",
     "seeBioAge": "Se din Bio Age och hur den förändras när du optimerar din hälsa.",
+    "aiCoaching": "AI Coaching",
     "personalRecommendations": "Personliga rekommendationer",
     "basedOnData": "Baserat på dina blodvärden + aktivitetsdata",
     "analysing": "Analyserar...",
@@ -478,22 +479,6 @@
     "title": "Vi är strax tillbaka",
     "body": "Vi uppdaterar systemet för att förbättra din upplevelse. Det brukar bara ta några minuter.",
     "checkAgain": "Försök igen"
-  },
-  "organs": {
-    "heart": "Hjärta",
-    "liver": "Lever",
-    "kidneys": "Njurar",
-    "thyroid": "Sköldkörtel",
-    "adrenals": "Binjurar",
-    "blood": "Blod",
-    "immune": "Immunförsvar",
-    "brain": "Hjärna",
-    "bodyMap": "Kroppskarta",
-    "statusNormal": "Normal",
-    "statusWarning": "Avvikelse",
-    "statusCritical": "Kritisk",
-    "statusNoData": "Saknar data",
-    "tapToExplore": "Tryck på ett organ för att utforska relaterade värden"
   },
   "legal": {
     "sectionTitle": "Juridik",

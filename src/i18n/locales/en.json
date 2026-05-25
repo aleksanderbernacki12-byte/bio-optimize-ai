@@ -226,6 +226,7 @@
     "connectData": "Connect blood tests with sleep, HRV and activity data for deeper insights.",
     "followTrends": "Track how your biomarkers move over time with interactive graphs.",
     "seeBioAge": "See your Bio Age and how it changes as you optimize your health.",
+    "aiCoaching": "AI Coaching",
     "personalRecommendations": "Personalized recommendations",
     "basedOnData": "Based on your blood values + activity data",
     "analysing": "Analysing...",
@@ -478,22 +479,6 @@
     "title": "We'll be right back",
     "body": "We're updating the system to improve your experience. This usually takes just a few minutes.",
     "checkAgain": "Check again"
-  },
-  "organs": {
-    "heart": "Heart",
-    "liver": "Liver",
-    "kidneys": "Kidneys",
-    "thyroid": "Thyroid",
-    "adrenals": "Adrenals",
-    "blood": "Blood",
-    "immune": "Immune",
-    "brain": "Brain",
-    "bodyMap": "Body Map",
-    "statusNormal": "Normal",
-    "statusWarning": "Deviation",
-    "statusCritical": "Critical",
-    "statusNoData": "No data",
-    "tapToExplore": "Tap an organ to explore related values"
   },
   "legal": {
     "sectionTitle": "Legal",

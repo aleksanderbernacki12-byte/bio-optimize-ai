@@ -2,6 +2,7 @@
   "expo": {
     "name": "bio-optimize-ai",
     "slug": "bio-optimize-ai",
+    "displayName": "Bio-Optimize AI",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -16,7 +17,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.aleksanderbernacki.biooptimize",
       "infoPlist": {
-        "NSCameraUsageDescription": "Bio-Optimize uses your camera to scan blood tests and health documents."
+        "NSCameraUsageDescription": "Bio-Optimize uses your camera to scan blood tests and health documents.",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -26,7 +28,10 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -49,6 +54,11 @@
       ],
       "expo-localization",
       "expo-secure-store"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "7a129151-9c7b-4908-80c2-631743175f6e"
+      }
+    }
   }
 }

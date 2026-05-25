@@ -40,33 +40,6 @@ Alla andra typer            →  health_documents + health_metrics[]
 
 ---
 
-## BodyMap
-
-**Filer:**
-- `src/constants/organBiomarkerMap.ts` — `OrganId`, `OrganStatus`, `ORGAN_BIOMARKER_MAP`, `ORGAN_I18N_KEY`, `ORGAN_CATEGORY`, `ORGAN_STATUS_COLORS`, `ALL_ORGAN_IDS`
-- `src/components/BodyMap.tsx` — SVG-komponent, ViewBox `0 0 170 280`
-- `src/screens/BodyMapScreen.tsx` — hämtar `biomarker_logs` + `user_profile`, beräknar status
-
-**Organ → BiomarkerCategory:**
-| OrganId | Kategori |
-|---|---|
-| `heart` | `cardiovascular` |
-| `liver`, `kidneys`, `brain` | `metabolic` |
-| `thyroid`, `adrenals` | `hormones` |
-| `blood` | `iron` |
-| `immune` | `inflammation` |
-
-**Statuslogik (`computeOrganStatus`):**
-1. `"critical"` — ≥1 biomarkör >20% utanför intervall
-2. `"warning"` — ≥1 utanför intervall ELLER negativ trend >15%
-3. `"normal"` — alla inom intervall
-4. `"noData"` — inga logs
-
-**Animering:** `AnimatedG = Animated.createAnimatedComponent(G)` — Reanimated är borttaget, använd React Natives inbyggda `Animated`. Puls-hook `usePulse()` loopar opacity 0.88→0.25→0.88 (700ms) för `"critical"`.
-**Kroppsmodeller:** `MALE_BODY_PATH` / `FEMALE_BODY_PATH`. `"other"` → female.
-
----
-
 ## TrendScreen
 
 Biomarkörhistorik med aktivitetsoverlay (HRV, vilopuls, sömn, steg) som streckad amber-linje i samma SVG-graf.
