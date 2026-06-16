@@ -49,7 +49,26 @@ const IOS_READ_PERMISSIONS = [
   "SleepAnalysis",
 ];
 
+// HKHealthStore.isHealthDataAvailable() — false on every iPad. Guard with its
+// own timeout so a hung native callback can't block bootstrap.
+function isHealthKitAvailable(): Promise<boolean> {
+  if (!HK?.isAvailable) return Promise.resolve(false);
+  const started = Date.now();
+  return new Promise((resolve) => {
+    const finish = (result: boolean) => {
+      console.log(`[boot] healthkit available=${result} in ${Date.now() - started}ms`);
+      resolve(result);
+    };
+    const timer = setTimeout(() => finish(false), 3_000);
+    HK.isAvailable((err: string | null, available: boolean) => {
+      clearTimeout(timer);
+      finish(!err && available);
+    });
+  });
+}
+
 function initHealthKit(): Promise<boolean> {
+  console.log("[boot] healthkit initHealthKit called");
   return new Promise((resolve) => {
     HK.initHealthKit(
       { permissions: { read: IOS_READ_PERMISSIONS, write: [] } },
@@ -71,6 +90,11 @@ async function fetchTodayHealthIOS(): Promise<HealthSnapshot | null> {
   if (!HK) return null;
 
   try {
+    // Skip entirely on devices without HealthKit (all iPads) — never touch
+    // initHealthKit there, since the native call can hang in compatibility mode.
+    const hkAvailable = await isHealthKitAvailable();
+    if (!hkAvailable) return null;
+
     const ok = await initHealthKit();
     if (!ok) return null;
 

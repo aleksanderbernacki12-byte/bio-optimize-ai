@@ -2,6 +2,7 @@ import "./src/global.css";
 import "./src/i18n";
 import { useEffect, useState, useRef } from "react";
 import { StatusBar } from "expo-status-bar";
+import * as SplashScreen from "expo-splash-screen";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationContainer, createNavigationContainerRef } from "@react-navigation/native";
@@ -73,8 +74,25 @@ export type TabScreenProps<T extends keyof TabParamList> = CompositeScreenProps<
   NativeStackScreenProps<RootStackParamList>
 >;
 
-configurePurchases();
+console.log("[boot] module init: preventAutoHide");
+SplashScreen.preventAutoHideAsync();
+try {
+  console.log("[boot] module init: configurePurchases");
+  configurePurchases();
+} catch (err) {
+  console.log("[boot] configurePurchases threw (non-fatal)", err);
+}
+console.log("[boot] module init: initI18n");
 initI18n();
+
+// Resolves with `fallback` if `promise` doesn't settle within `ms` — so a hung
+// native call (e.g. SecureStore/Keychain on iPad) can never block the splash.
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+  ]);
+}
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const navigationRef = createNavigationContainerRef<RootStackParamList>();
@@ -94,24 +112,68 @@ function AppInner() {
   const maintenance = useMaintenanceMode();
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    console.log("[boot] session effect: restoring session");
+    const timeout = setTimeout(() => {
+      console.log("[boot] session restore timed out (10s) → treating as no session");
+      setSession(null);
+      SplashScreen.hideAsync();
+    }, 10_000);
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        console.log("[boot] getSession resolved", data.session ? "with session" : "no session");
+        clearTimeout(timeout);
+        setSession(data.session);
+      })
+      .catch((err) => {
+        console.log("[boot] getSession rejected → treating as no session", err);
+        clearTimeout(timeout);
+        setSession(null);
+      });
     const { data: listener } = supabase.auth.onAuthStateChange((_, s) =>
       setSession(s)
     );
-    return () => listener.subscription.unsubscribe();
+    return () => {
+      clearTimeout(timeout);
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
+    if (session === undefined) return;
+
     if (!session) {
+      console.log("[boot] no session → showing Auth, hiding splash");
       setOnboardingDone(undefined);
+      SplashScreen.hideAsync();
       return;
     }
+
+    console.log("[boot] session present → kicking off side effects");
     requestNotificationPermissions().then(() => scheduleActivityReminder());
     autoSyncTodayHealth(session.user.id);
     identifyPurchaseUser(session.user.id);
-    SecureStore.getItemAsync(`onboarding_${session.user.id}`).then((val) => {
-      setOnboardingDone(val === "done");
-    });
+
+    async function loadOnboarding() {
+      console.log("[boot] loadOnboarding: reading SecureStore");
+      try {
+        const val = await withTimeout(
+          SecureStore.getItemAsync(`onboarding_${session!.user.id}`),
+          8_000,
+          null
+        );
+        console.log("[boot] SecureStore resolved:", val);
+        setOnboardingDone(val === "done");
+      } catch (err) {
+        console.log("[boot] SecureStore failed → assuming onboarding not done", err);
+        setOnboardingDone(false);
+      } finally {
+        console.log("[boot] loadOnboarding done → hiding splash");
+        SplashScreen.hideAsync();
+      }
+    }
+
+    loadOnboarding();
   }, [session]);
 
   useEffect(() => {

@@ -19,8 +19,7 @@
       "bundleIdentifier": "com.aleksanderbernacki.biooptimize",
       "infoPlist": {
         "NSCameraUsageDescription": "Bio-Optimize uses your camera to scan blood tests and health documents.",
-        "ITSAppUsesNonExemptEncryption": false,
-        "UIDeviceFamily": [1]
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
