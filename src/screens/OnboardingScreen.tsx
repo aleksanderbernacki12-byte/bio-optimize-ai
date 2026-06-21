@@ -274,8 +274,16 @@ export default function OnboardingScreen({ navigation }: Props) {
               placeholder={t("onboarding.dob.placeholder")}
               placeholderTextColor="#4a4b55"
               value={form.date_of_birth}
-              onChangeText={(v) => { setForm((f) => ({ ...f, date_of_birth: v })); setFieldError(""); }}
+              onChangeText={(v) => {
+                const digits = v.replace(/\D/g, "").slice(0, 8);
+                let formatted = digits;
+                if (digits.length > 6) formatted = `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6)}`;
+                else if (digits.length > 4) formatted = `${digits.slice(0, 4)}-${digits.slice(4)}`;
+                setForm((f) => ({ ...f, date_of_birth: formatted }));
+                setFieldError("");
+              }}
               keyboardType="numeric"
+              maxLength={10}
               autoFocus
               returnKeyType="next"
               onSubmitEditing={goToNext}
