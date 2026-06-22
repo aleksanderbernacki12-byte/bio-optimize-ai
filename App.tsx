@@ -2,6 +2,7 @@ import "./src/global.css";
 import "./src/i18n";
 import { useEffect, useState, useRef } from "react";
 import { StatusBar } from "expo-status-bar";
+import * as Sentry from "@sentry/react-native";
 import * as SplashScreen from "expo-splash-screen";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -74,15 +75,27 @@ export type TabScreenProps<T extends keyof TabParamList> = CompositeScreenProps<
   NativeStackScreenProps<RootStackParamList>
 >;
 
-console.log("[boot] module init: preventAutoHide");
+Sentry.init({
+  dsn: "https://40aa659e37d9ebb0730bcc67c4a5422b@o4511606192144384.ingest.de.sentry.io/4511606252765264",
+  tracesSampleRate: 0.2,
+});
+
+// Logs to console AND drops a Sentry breadcrumb, so a stuck/hung bootstrap shows
+// exactly how far it got in the Sentry session — even without a crash.
+function logBoot(message: string) {
+  console.log(message);
+  Sentry.addBreadcrumb({ category: "boot", message, level: "info" });
+}
+
+logBoot("[boot] module init: preventAutoHide");
 SplashScreen.preventAutoHideAsync();
 try {
-  console.log("[boot] module init: configurePurchases");
+  logBoot("[boot] module init: configurePurchases");
   configurePurchases();
 } catch (err) {
-  console.log("[boot] configurePurchases threw (non-fatal)", err);
+  logBoot(`[boot] configurePurchases threw (non-fatal): ${String(err)}`);
 }
-console.log("[boot] module init: initI18n");
+logBoot("[boot] module init: initI18n");
 initI18n();
 
 // Resolves with `fallback` if `promise` doesn't settle within `ms` — so a hung
@@ -111,22 +124,36 @@ function AppInner() {
   const [onboardingDone, setOnboardingDone] = useState<boolean | undefined>(undefined);
   const maintenance = useMaintenanceMode();
 
+  // Last-resort watchdog: no matter what the bootstrap does, never let the app
+  // sit on the splash/blank screen. After 12s, force every render gate to a
+  // resolved value and force-dismiss the native splash. Normal boots resolve in
+  // well under a second, so this only ever fires on an unforeseen hang.
   useEffect(() => {
-    console.log("[boot] session effect: restoring session");
+    const watchdog = setTimeout(() => {
+      logBoot("[boot] WATCHDOG fired → forcing render + hiding splash");
+      setSession((s) => (s === undefined ? null : s));
+      setOnboardingDone((d) => (d === undefined ? false : d));
+      SplashScreen.hideAsync().catch(() => {});
+    }, 12_000);
+    return () => clearTimeout(watchdog);
+  }, []);
+
+  useEffect(() => {
+    logBoot("[boot] session effect: restoring session");
     const timeout = setTimeout(() => {
-      console.log("[boot] session restore timed out (10s) → treating as no session");
+      logBoot("[boot] session restore timed out (10s) → treating as no session");
       setSession(null);
       SplashScreen.hideAsync();
     }, 10_000);
     supabase.auth
       .getSession()
       .then(({ data }) => {
-        console.log("[boot] getSession resolved", data.session ? "with session" : "no session");
+        logBoot(`[boot] getSession resolved ${data.session ? "with session" : "no session"}`);
         clearTimeout(timeout);
         setSession(data.session);
       })
       .catch((err) => {
-        console.log("[boot] getSession rejected → treating as no session", err);
+        logBoot(`[boot] getSession rejected → treating as no session: ${String(err)}`);
         clearTimeout(timeout);
         setSession(null);
       });
@@ -143,32 +170,32 @@ function AppInner() {
     if (session === undefined) return;
 
     if (!session) {
-      console.log("[boot] no session → showing Auth, hiding splash");
+      logBoot("[boot] no session → showing Auth, hiding splash");
       setOnboardingDone(undefined);
       SplashScreen.hideAsync();
       return;
     }
 
-    console.log("[boot] session present → kicking off side effects");
+    logBoot("[boot] session present → kicking off side effects");
     requestNotificationPermissions().then(() => scheduleActivityReminder());
     autoSyncTodayHealth(session.user.id);
     identifyPurchaseUser(session.user.id);
 
     async function loadOnboarding() {
-      console.log("[boot] loadOnboarding: reading SecureStore");
+      logBoot("[boot] loadOnboarding: reading SecureStore");
       try {
         const val = await withTimeout(
           SecureStore.getItemAsync(`onboarding_${session!.user.id}`),
           8_000,
           null
         );
-        console.log("[boot] SecureStore resolved:", val);
+        logBoot(`[boot] SecureStore resolved: ${val}`);
         setOnboardingDone(val === "done");
       } catch (err) {
-        console.log("[boot] SecureStore failed → assuming onboarding not done", err);
+        logBoot(`[boot] SecureStore failed → assuming onboarding not done: ${String(err)}`);
         setOnboardingDone(false);
       } finally {
-        console.log("[boot] loadOnboarding done → hiding splash");
+        logBoot("[boot] loadOnboarding done → hiding splash");
         SplashScreen.hideAsync();
       }
     }
@@ -229,7 +256,7 @@ function AppInner() {
   );
 }
 
-export default function App() {
+function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
@@ -240,3 +267,5 @@ export default function App() {
     </ErrorBoundary>
   );
 }
+
+export default Sentry.wrap(App);

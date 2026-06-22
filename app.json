@@ -54,7 +54,14 @@
         }
       ],
       "expo-localization",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "@sentry/react-native",
+        {
+          "organization": "aleco-dev",
+          "project": "bio-optimize-ai"
+        }
+      ]
     ],
     "extra": {
       "eas": {
